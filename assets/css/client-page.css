@@ -1,0 +1,89 @@
+/*
+ * The client's page, and a new client.
+ *
+ * Only what the plugin's shared styles (Styles.php) do not already draw.
+ * The heading is Settings' bar, the fields are Settings' stacked form
+ * tables in .pr-columns, and the history is the document editor's; nothing
+ * below restyles a button, a field or a notice.
+ */
+
+/* --- The heading ---------------------------------------------------------- */
+
+/* "Clients /" set back, as "Settings /" is. */
+.pr-client-page .pr-crumb { font-weight: 400; color: var(--pr-text-muted); }
+.pr-client-page .pr-crumb::after { content: " / "; }
+.pr-client-page .pr-crumb a { color: inherit; text-decoration: none; }
+.pr-client-page .pr-crumb a:hover { color: var(--pr-accent); text-decoration: underline; }
+.pr-client-page .pr-nav-head { min-height: 41px; }
+.pr-client-page .pr-delete-blocked { margin: 12px 0 0; }
+.pr-client-page .pr-stats-box { margin-top: 16px; }
+.pr-duplicates ul { margin: 0 0 4px 18px; list-style: disc; }
+
+/* A field refused: only the field, in red, and its message under it. */
+.pr-client-page .pr-has-error th { color: var(--pr-danger); }
+.pr-client-page .pr-has-error input,
+.pr-client-page .pr-has-error select { border-color: var(--pr-danger); box-shadow: 0 0 0 1px var(--pr-danger); }
+.pr-client-page .pr-error { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--pr-danger); }
+.pr-client-page .form-table tr[hidden] { display: none; }
+
+/* --- People: a row a person, on shared columns ---------------------------- */
+
+.pr-person-row {
+	display: grid;
+	grid-template-columns: minmax( 0, 1fr ) minmax( 0, 2fr ) 80px;
+	gap: 4px 24px;
+	align-items: start;
+	padding: 12px 0;
+	border-top: 1px solid var(--pr-line);
+}
+
+.pr-people-with-state .pr-person-row { grid-template-columns: minmax( 0, 1fr ) minmax( 0, 2fr ) minmax( 0, 1fr ) 80px; }
+
+.pr-person-head {
+	padding: 0 0 8px;
+	border-top: 0;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--pr-text-muted);
+}
+
+.pr-person-who, .pr-person-state { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pr-person-name { font-weight: 600; color: var(--pr-text); }
+.pr-person-email { overflow: hidden; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; color: var(--pr-text-muted); }
+body.wp-admin .pr-person-acts a.submitdelete { color: var(--pr-danger); }
+.pr-person-acts a.pr-busy { opacity: 0.5; pointer-events: none; }
+.pr-person-acts { text-align: right; }
+
+.pr-client-page .pr-events { margin: 0; }
+.pr-events-default { display: inline-flex; align-items: center; gap: 6px; }
+.pr-events-list { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.pr-events-list label { display: inline-flex; align-items: center; gap: 5px; }
+.pr-events-all .pr-events-list label { color: var(--pr-text-muted); }
+.pr-client-page .pr-events input[type=checkbox] { margin: 0; }
+
+.pr-people-said .notice { margin: 0 0 12px; }
+.pr-people-list + .pr-subhead { margin-top: 0; }
+.pr-people-list { margin-bottom: 18px; }
+.pr-people-user { margin-top: 12px; }
+.pr-people-user summary { color: var(--pr-accent); cursor: pointer; }
+.pr-people-user .pr-user-search { position: relative; max-width: 26em; margin-top: 8px; }
+.pr-people-user .pr-user-search input[type=search] { width: 100%; }
+.pr-people-add-said .notice { margin: 12px 0 0; max-width: 60em; }
+.pr-people-add-acts { margin: 12px 0 0; }
+
+/* --- History: the editor's, filtered and shortened in place --------------- */
+
+.pr-timeline-entry[hidden], .pr-timeline-more[hidden] { display: none; }
+.pr-timeline-more { margin: 10px 0 0; }
+
+/* --- Narrow screens ------------------------------------------------------- */
+
+@media screen and ( max-width: 782px ) {
+	.pr-person-row,
+	.pr-people-with-state .pr-person-row { grid-template-columns: minmax( 0, 1fr ) auto; }
+	.pr-person-head { display: none; }
+	.pr-person-row > .pr-person-emails, .pr-person-row > .pr-person-state { grid-column: 1; }
+	.pr-person-row > .pr-person-acts { grid-column: 2; grid-row: 1; }
+}

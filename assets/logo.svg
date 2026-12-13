@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Polite Reminder">
+  <title>Polite Reminder</title>
+  <path d="M36 40 L40 20 L53 33 Z" fill="#2F4A7D"/>
+  <path d="M84 40 L80 20 L67 33 Z" fill="#2F4A7D"/>
+  <circle cx="60" cy="52" r="30" fill="#2F4A7D"/>
+  <circle cx="49" cy="48" r="12.5" fill="#F6EBD8"/>
+  <circle cx="71" cy="48" r="12.5" fill="#F6EBD8"/>
+  <circle cx="50.5" cy="49" r="5.8" fill="#3B3630"/>
+  <circle cx="52.4" cy="47" r="2" fill="#fff"/>
+  <circle cx="69.5" cy="49" r="5.8" fill="#3B3630"/>
+  <circle cx="71.4" cy="47" r="2" fill="#fff"/>
+  <path d="M60 55 L55 61.5 L65 61.5 Z" fill="#E8A33D"/>
+  <rect x="20" y="66" width="80" height="42" rx="6" fill="#F6EBD8"/>
+  <path d="M20 70l40 26 40-26v-1a5 5 0 0 0-5-5H25a5 5 0 0 0-5 5z" fill="#EADCC2"/>
+  <path d="M20 70l40 26 40-26" fill="none" stroke="#D9C4A2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 62c-6 2-8 8-6 12l14-4z" fill="#25406E"/>
+  <path d="M94 62c6 2 8 8 6 12l-14-4z" fill="#25406E"/>
+</svg>

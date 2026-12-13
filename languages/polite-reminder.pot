@@ -1,0 +1,5068 @@
+# Copyright (C) 2026 Polite Reminder
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Polite Reminder 1.0.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/polite-reminder\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-05T15:39:49+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: polite-reminder\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: polite-reminder.php
+#: src/Admin/Customizer.php:104
+#: src/Admin/DashboardWidget.php:39
+#: src/Admin/Menu.php:130
+#: src/Admin/Menu.php:318
+#: src/Admin/Menu.php:319
+#: src/Admin/Screen/Tools.php:142
+msgid "Polite Reminder"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: polite-reminder.php
+msgid "https://polite-reminder.com"
+msgstr ""
+
+#. Description of the plugin
+#: polite-reminder.php
+msgid "Estimates, invoices and payments for WordPress. Built on real database tables."
+msgstr ""
+
+#: polite-reminder.php:50
+msgid "Polite Reminder needs PHP's mbstring extension, which this site does not have. Ask your host to switch it on."
+msgstr ""
+
+#: src/Admin/ClientCreate.php:46
+#: src/Admin/ClientSearch.php:57
+#: src/Admin/HistoryTrail.php:51
+#: src/Admin/ImportActions.php:58
+#: src/Admin/ImportActions.php:345
+#: src/Admin/ImportCsv.php:267
+#: src/Admin/IssueDialog.php:69
+#: src/Admin/Screen/Tools.php:397
+#: src/Admin/Screen/Tools.php:445
+#: src/Admin/Screen/Tools.php:497
+#: src/Admin/StatusUpdate.php:47
+#: src/Admin/UserSearch.php:35
+msgid "Not allowed."
+msgstr ""
+
+#: src/Admin/ClientCreate.php:60
+#: src/Admin/Screen/Clients.php:680
+#: src/Admin/View/DocumentForm.php:2417
+msgid "A client needs a name."
+msgstr ""
+
+#: src/Admin/ClientCreate.php:69
+#: src/Admin/Screen/Clients.php:686
+#: src/Admin/Screen/Settings.php:457
+#: src/Admin/Screen/Settings.php:462
+#: src/Admin/Screen/Settings.php:2483
+#: src/Admin/View/ClientPeople.php:303
+msgid "That does not look like an email address."
+msgstr ""
+
+#: src/Admin/ClientCreate.php:99
+msgid "Somebody like this is already on the list."
+msgid_plural "These are already on the list."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ClientsListTable.php:65
+#: src/Admin/DocumentsListTable.php:158
+#: src/Admin/Menu.php:161
+#: src/Admin/Screen/Documents.php:678
+#: src/Admin/View/DocumentEditor.php:138
+#: src/Admin/View/DocumentForm.php:1969
+#: src/Import/Csv/Fields.php:164
+msgid "Client"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:66
+msgid "Contact"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:67
+msgid "Location"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:69
+#: src/Admin/ClientStats.php:80
+#: src/Admin/Menu.php:293
+#: src/Admin/Menu.php:294
+#: src/Documents.php:122
+#: src/Domain/DocumentType.php:120
+#: src/Support/Export.php:61
+msgid "Invoices"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:70
+#: src/Admin/ClientStats.php:55
+#: src/Admin/DocumentsListTable.php:448
+#: src/Admin/Screen/Dashboard.php:744
+#: src/Documents.php:96
+msgid "Outstanding"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:71
+#: src/Admin/Screen/Settings.php:3434
+#: src/Admin/Screen/Settings.php:3500
+#: src/Domain/DocumentDiff.php:86
+#: src/Front/View/DocumentPage.php:634
+#: src/Import/Csv/Fields.php:308
+#: src/Support/Settings.php:340
+msgid "Terms"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:72
+msgid "Updated"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:113
+msgctxt "client status"
+msgid "Active"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:114
+msgctxt "client status"
+msgid "Archived"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:149
+#: src/Admin/ClientsListTable.php:277
+msgid "Restore"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:150
+#: src/Admin/ClientsListTable.php:301
+#: src/Admin/ClientsListTable.php:312
+#: src/Admin/DocumentsListTable.php:328
+#: src/Admin/View/ClientSummary.php:207
+#: src/Admin/View/ClientSummary.php:225
+msgid "Delete permanently"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:152
+#: src/Admin/ClientsListTable.php:278
+msgid "Archive"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:222
+msgid "No clients yet."
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:224
+#: src/Admin/Screen/Clients.php:220
+#: src/Admin/View/ClientSummary.php:169
+msgid "Add Client"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:231
+msgid "No clients found."
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:255
+#: src/Admin/View/ClientFields.php:121
+#: src/Domain/ClientDiff.php:91
+msgid "Individual"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:270
+#: src/Admin/DocumentsListTable.php:796
+#: src/Admin/View/DocumentForm.php:500
+#: src/Admin/View/ImportPage.php:58
+msgid "View"
+msgstr ""
+
+#. translators: %s: the client name.
+#: src/Admin/ClientsListTable.php:296
+#: src/Admin/View/ClientSummary.php:220
+#, php-format
+msgid "Delete %s permanently? Its people and history go with it. This cannot be undone."
+msgstr ""
+
+#. translators: %s: a list of reasons, such as "3 invoices".
+#: src/Admin/ClientsListTable.php:308
+#, php-format
+msgid "Has %s, so it can only be archived."
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:357
+#: src/Admin/View/DocumentForm.php:1006
+#: src/Domain/AcceptAction.php:140
+#: src/Repository/TaxRateRepository.php:130
+msgid "None"
+msgstr ""
+
+#: src/Admin/ClientsListTable.php:398
+msgid "(from People)"
+msgstr ""
+
+#. translators: %d: number of people.
+#: src/Admin/ClientsListTable.php:411
+#, php-format
+msgid "%d person"
+msgid_plural "%d people"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of people with a WordPress account.
+#: src/Admin/ClientsListTable.php:418
+#, php-format
+msgid "%d with an account"
+msgid_plural "%d with accounts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ClientsListTable.php:462
+#: src/Domain/AcceptAction.php:142
+msgid "Site default"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Admin/ClientsListTable.php:468
+#: src/Domain/ClientDiff.php:85
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: human readable time difference.
+#. translators: %s: a length of time, such as "3 hours".
+#: src/Admin/ClientsListTable.php:484
+#: src/Admin/View/ClientActivity.php:123
+#: src/Admin/View/DocumentForm.php:2007
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: src/Admin/ClientStats.php:49
+#: src/Admin/Screen/Dashboard.php:214
+#: src/Documents.php:104
+#: src/Domain/DocumentStatus.php:156
+#: src/Front/View/DocumentPage.php:983
+msgid "Overdue"
+msgstr ""
+
+#: src/Admin/ClientStats.php:51
+msgid "Late, as of today"
+msgstr ""
+
+#: src/Admin/ClientStats.php:57
+msgid "Owed, as of today"
+msgstr ""
+
+#: src/Admin/ClientStats.php:69
+#: src/Admin/Screen/Dashboard.php:707
+#: src/Admin/View/DocumentForm.php:1223
+#: src/Admin/View/DocumentForm.php:2278
+#: src/Documents.php:112
+#: src/Domain/DocumentStatus.php:153
+#: src/Front/View/DocumentPage.php:2240
+msgid "Paid"
+msgstr ""
+
+#: src/Admin/ClientStats.php:71
+#: src/Admin/ClientStats.php:77
+#: src/Documents.php:85
+#: src/Support/DateRange.php:48
+msgid "All time"
+msgstr ""
+
+#: src/Admin/ClientStats.php:75
+#: src/Admin/Screen/Dashboard.php:706
+#: src/Documents.php:121
+msgid "Invoiced"
+msgstr ""
+
+#: src/Admin/ClientStats.php:89
+#: src/Admin/View/ClientSummary.php:76
+msgid "People"
+msgstr ""
+
+#: src/Admin/ClientStats.php:91
+msgid "Receive documents"
+msgstr ""
+
+#: src/Admin/Customizer.php:111
+msgid "Template and logo"
+msgstr ""
+
+#: src/Admin/Customizer.php:112
+msgid "Colours"
+msgstr ""
+
+#: src/Admin/Customizer.php:113
+msgid "Fonts"
+msgstr ""
+
+#: src/Admin/Customizer.php:114
+msgid "Reset"
+msgstr ""
+
+#: src/Admin/Customizer.php:143
+msgid "Template"
+msgstr ""
+
+#: src/Admin/Customizer.php:157
+#: src/Admin/Screen/Settings.php:1051
+msgid "Logo"
+msgstr ""
+
+#: src/Admin/Customizer.php:165
+msgid "What an estimate is called"
+msgstr ""
+
+#: src/Admin/Customizer.php:165
+#: src/Admin/Screen/Settings.php:3309
+#: src/Support/Words.php:45
+msgid "Estimate"
+msgstr ""
+
+#: src/Admin/Customizer.php:166
+msgid "What an invoice is called"
+msgstr ""
+
+#: src/Admin/Customizer.php:166
+#: src/Domain/AcceptAction.php:139
+#: src/Support/Words.php:62
+msgid "Invoice"
+msgstr ""
+
+#: src/Admin/Customizer.php:195
+msgid "Status indicators"
+msgstr ""
+
+#: src/Admin/Customizer.php:240
+msgid "Body text"
+msgstr ""
+
+#: src/Admin/Customizer.php:259
+msgid "Same as body text"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:143
+#: src/Admin/Screen/Clients.php:515
+#: src/Admin/Screen/Clients.php:651
+#: src/Admin/StatusUpdate.php:75
+#: src/Admin/View/DocumentForm.php:1886
+#: src/Admin/View/DocumentForm.php:1965
+#: src/Domain/ClientDiff.php:62
+#: src/Import/Csv/Fields.php:283
+msgid "Status"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/DocumentsListTable.php:146
+#, php-format
+msgid "%s #"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:151
+#: src/Admin/View/CsvImportPage.php:185
+msgid "Dates"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:157
+#: src/Admin/Screen/Documents.php:846
+#: src/Admin/View/DocumentForm.php:1222
+#: src/Admin/View/DocumentForm.php:2269
+#: src/Front/View/DocumentPage.php:2228
+#: src/Import/Csv/Fields.php:382
+msgid "Total"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:270
+msgid "All"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:287
+msgid "Expiring soon"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:378
+msgid "All dates"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:387
+msgid "All due dates"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:388
+msgid "All expiry dates"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:394
+msgid "All clients"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:412
+msgid "Filter"
+msgstr ""
+
+#. translators: %s: a number of days.
+#. translators: %s: a number of days, the payment terms from Settings.
+#: src/Admin/DocumentsListTable.php:432
+#: src/Admin/Screen/Dashboard.php:223
+#, php-format
+msgid "Due in the next %s day"
+msgid_plural "Due in the next %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of days.
+#: src/Admin/DocumentsListTable.php:434
+#, php-format
+msgid "Expiring in the next %s day"
+msgid_plural "Expiring in the next %s days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a month and year.
+#: src/Admin/DocumentsListTable.php:442
+#, php-format
+msgid "Paid in %s"
+msgstr ""
+
+#. translators: 1: the first day; 2: the last day.
+#: src/Admin/DocumentsListTable.php:457
+#, php-format
+msgid "Paid %1$s – %2$s"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:486
+msgid "Remove filter"
+msgstr ""
+
+#. translators: 1: what the business calls estimates or invoices, lower case and plural, 2: what was searched for.
+#: src/Admin/DocumentsListTable.php:629
+#, php-format
+msgid "No %1$s match “%2$s”."
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:635
+msgid "Clear the search"
+msgstr ""
+
+#. translators: %s: what the business calls estimates or invoices, lower case and plural.
+#: src/Admin/DocumentsListTable.php:647
+#, php-format
+msgid "No %s match these filters."
+msgstr ""
+
+#. translators: %s: what the business calls estimates or invoices, lower case and plural.
+#: src/Admin/DocumentsListTable.php:655
+#, php-format
+msgid "Show all %s"
+msgstr ""
+
+#. translators: %s: what the business calls estimates or invoices, lower case and plural.
+#: src/Admin/DocumentsListTable.php:666
+#, php-format
+msgid "No %s yet."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate or an invoice.
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/DocumentsListTable.php:682
+#: src/Admin/Screen/Dashboard.php:86
+#: src/Admin/Screen/Documents.php:306
+#, php-format
+msgid "Add %s"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:800
+#: src/Admin/View/ClientActivity.php:114
+#: src/Admin/View/DocumentForm.php:1963
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:806
+#: src/Admin/View/DocumentForm.php:690
+#: src/Front/View/DocumentPage.php:912
+msgid "PDF"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:821
+#: src/Admin/View/DocumentForm.php:1458
+msgid "Record payment"
+msgstr ""
+
+#. translators: 1: a document number, 2: a list of email addresses.
+#: src/Admin/DocumentsListTable.php:836
+#: src/Admin/Screen/Dashboard.php:479
+#, php-format
+msgid "Send a payment reminder for %1$s to %2$s?"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:842
+#: src/Admin/Screen/Dashboard.php:485
+msgid "Send reminder"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:864
+#: src/Admin/View/DocumentForm.php:622
+msgid "Duplicate"
+msgstr ""
+
+#. translators: %s: the estimate number.
+#. translators: %s: the estimate number or name.
+#: src/Admin/DocumentsListTable.php:873
+#: src/Admin/View/DocumentForm.php:644
+#, php-format
+msgid "Delete %s permanently? This cannot be undone."
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:878
+#: src/Admin/View/DocumentForm.php:623
+msgid "Delete"
+msgstr ""
+
+#. translators: %s: the number of the document this one was raised from, or "a draft invoice".
+#: src/Admin/DocumentsListTable.php:950
+#, php-format
+msgid "Raised from %s"
+msgstr ""
+
+#. translators: %s: the number of the document raised from this one.
+#: src/Admin/DocumentsListTable.php:980
+#, php-format
+msgid "Raised as %s"
+msgstr ""
+
+#. translators: %s: the number of the invoice raised from this document, or "a draft invoice".
+#: src/Admin/DocumentsListTable.php:985
+#, php-format
+msgid "Invoiced as %s"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate or invoice, lowercase.
+#: src/Admin/DocumentsListTable.php:1009
+#, php-format
+msgid "a draft %s"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:1071
+msgid "Not issued"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:1129
+#: src/Admin/View/DocumentForm.php:1964
+msgid "Issued"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:1129
+msgid "Dated"
+msgstr ""
+
+#. translators: %s: money still owed on the document.
+#: src/Admin/DocumentsListTable.php:1171
+#, php-format
+msgid "%s left"
+msgstr ""
+
+#: src/Admin/DocumentsListTable.php:1182
+msgid "No client"
+msgstr ""
+
+#. translators: %s: the document's number or title.
+#: src/Admin/DocumentsListTable.php:1244
+#, php-format
+msgid "Status of %s"
+msgstr ""
+
+#: src/Admin/FailedMail.php:140
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: src/Admin/HistoryTrail.php:61
+#: src/Admin/StatusUpdate.php:58
+msgid "That document no longer exists."
+msgstr ""
+
+#: src/Admin/ImportActions.php:68
+#: src/Admin/ImportActions.php:354
+msgid "There is no such import."
+msgstr ""
+
+#: src/Admin/ImportActions.php:106
+msgid "No new records were found."
+msgstr ""
+
+#: src/Admin/ImportActions.php:160
+msgid "Undoing the import"
+msgstr ""
+
+#. translators: %s: a product's name.
+#: src/Admin/ImportActions.php:180
+#, php-format
+msgid "The import from %s was undone."
+msgstr ""
+
+#. translators: %s: a number of clients.
+#: src/Admin/ImportActions.php:185
+#, php-format
+msgid "%s client was kept: documents have been raised for them since."
+msgid_plural "%s clients were kept: documents have been raised for them since."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ImportActions.php:210
+#: src/Admin/ImportActions.php:217
+msgid "Checking"
+msgstr ""
+
+#: src/Admin/ImportActions.php:217
+msgid "Importing"
+msgstr ""
+
+#: src/Admin/ImportActions.php:221
+msgid "Keep this page open until the import finishes."
+msgstr ""
+
+#: src/Admin/ImportActions.php:238
+#: src/Admin/Screen/Tools.php:101
+msgid "The import stopped before it finished."
+msgstr ""
+
+#: src/Admin/ImportActions.php:240
+#: src/Admin/Screen/Tools.php:104
+msgid "Continue"
+msgstr ""
+
+#. translators: %s: a product's name.
+#: src/Admin/ImportActions.php:257
+#, php-format
+msgid "Undo the import from %s? The clients, documents and payments it created are deleted."
+msgstr ""
+
+#. translators: %s: what an estimate is called, lower case.
+#. translators: %s: what an invoice is called, lower case.
+#: src/Admin/ImportActions.php:288
+#: src/Admin/ImportActions.php:293
+#, php-format
+msgid "Next %s number"
+msgstr ""
+
+#: src/Admin/ImportActions.php:382
+msgid "Record"
+msgstr ""
+
+#. translators: %s: a product's name.
+#: src/Admin/ImportActions.php:384
+#, php-format
+msgid "ID in %s"
+msgstr ""
+
+#: src/Admin/ImportActions.php:385
+#: src/Admin/View/ClientActivity.php:112
+#: src/Admin/View/DocumentForm.php:1962
+#: src/Import/Csv/Fields.php:432
+msgid "Note"
+msgstr ""
+
+#: src/Admin/ImportCsv.php:150
+msgid "The file is larger than this site accepts."
+msgstr ""
+
+#: src/Admin/ImportCsv.php:154
+#: src/Admin/ImportCsv.php:197
+msgid "The file could not be uploaded."
+msgstr ""
+
+#: src/Admin/ImportCsv.php:222
+#: src/Import/Csv/Staged.php:77
+msgid "The file is not a CSV file. A spreadsheet has to be saved as CSV first."
+msgstr ""
+
+#: src/Admin/ImportCsv.php:275
+msgid "There is no such file."
+msgstr ""
+
+#: src/Admin/IssueDialog.php:60
+#: src/Admin/Screen/Tools.php:186
+#: src/Admin/View/DeleteDataPage.php:184
+#: src/Admin/View/DocumentEditor.php:156
+#: src/Front/View/DocumentPage.php:1690
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/IssueDialog.php:61
+msgid "Issue without sending"
+msgstr ""
+
+#: src/Admin/IssueDialog.php:62
+msgid "Issue and send"
+msgstr ""
+
+#: src/Admin/IssueDialog.php:63
+#: src/Admin/Screen/Documents.php:157
+msgid "Not saved. Try again."
+msgstr ""
+
+#. translators: %s: the name of a notification, such as "Estimate Available".
+#: src/Admin/IssueDialog.php:95
+#, php-format
+msgid "The %s notification will be emailed to these recipients:"
+msgstr ""
+
+#. translators: %s: what the business calls the document, lower case.
+#: src/Admin/IssueDialog.php:102
+#, php-format
+msgid "Issue this %s?"
+msgstr ""
+
+#: src/Admin/IssueDialog.php:117
+msgid "Edit contacts"
+msgstr ""
+
+#: src/Admin/Kind.php:205
+#: src/Domain/DocumentDiff.php:80
+#: src/Front/View/DocumentPage.php:2679
+#: src/Import/Csv/Fields.php:269
+msgid "Valid until"
+msgstr ""
+
+#: src/Admin/Kind.php:206
+#: src/Domain/DocumentDiff.php:81
+#: src/Front/View/DocumentPage.php:2680
+msgid "Due"
+msgstr ""
+
+#. translators: %s: a document's number and subject.
+#. translators: %s: what the business calls an estimate.
+#. translators: %s: what this kind of document is called, lower case.
+#: src/Admin/Menu.php:232
+#: src/Admin/View/DocumentForm.php:342
+#: src/Front/Router.php:142
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#: src/Admin/Menu.php:283
+#: src/Admin/Menu.php:284
+#: src/Admin/Screen/Dashboard.php:74
+msgid "Dashboard"
+msgstr ""
+
+#: src/Admin/Menu.php:298
+#: src/Admin/Menu.php:299
+#: src/Admin/Screen/Clients.php:215
+#: src/Admin/View/ClientSummary.php:168
+#: src/Support/Export.php:59
+msgid "Clients"
+msgstr ""
+
+#: src/Admin/Menu.php:304
+#: src/Admin/Menu.php:305
+#: src/Admin/Screen/Tools.php:177
+#: src/Admin/Screen/Tools.php:192
+#: src/Admin/Screen/Tools.php:203
+msgid "Tools"
+msgstr ""
+
+#: src/Admin/Menu.php:309
+#: src/Admin/Menu.php:310
+#: src/Admin/Screen/Settings.php:930
+#: src/Admin/Screen/Settings.php:1168
+#: src/Admin/Screen/Tools.php:374
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Menu.php:400
+#: src/Admin/Screen/Dashboard.php:70
+#: src/Admin/Screen/Settings.php:860
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: src/Admin/ResetControl.php:32
+msgid "Reset to the defaults"
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:162
+msgid "Clients per page"
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:182
+#: src/Admin/Screen/Clients.php:253
+#: src/Admin/Screen/Clients.php:407
+#: src/Admin/Screen/Clients.php:476
+#: src/Admin/Screen/Clients.php:610
+msgid "You do not have permission to manage clients."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:231
+msgid "Search clients"
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:374
+#: src/Admin/View/ClientPeople.php:308
+msgid "Enter an email address, or choose a user of this site."
+msgstr ""
+
+#. translators: %s: a person's name or email address.
+#: src/Admin/Screen/Clients.php:389
+#, php-format
+msgid "%s added to People."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:398
+#: src/Admin/Screen/Clients.php:796
+msgid "That person could not be removed."
+msgstr ""
+
+#. translators: %s: a person's name.
+#: src/Admin/Screen/Clients.php:402
+#, php-format
+msgid "%s removed from People."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:415
+msgid "That client no longer exists."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:516
+#: src/Admin/Screen/Clients.php:517
+#: src/Admin/Screen/Clients.php:652
+#: src/Admin/Screen/Clients.php:653
+#: src/Admin/Screen/Settings.php:1094
+msgid "Active"
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:516
+#: src/Admin/Screen/Clients.php:517
+#: src/Admin/Screen/Clients.php:652
+#: src/Admin/Screen/Clients.php:653
+#: src/Admin/View/ClientSummary.php:173
+#: src/Domain/DocumentStatus.php:154
+msgid "Archived"
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:702
+#: src/Admin/Screen/Settings.php:389
+#: src/Admin/View/DocumentForm.php:2261
+msgid "That does not look like a web address."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:712
+msgid "Payment terms must be a whole number of days."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:721
+msgid "Choose a country from the list."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:784
+msgid "Client added."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:785
+msgid "Client saved."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:786
+msgid "Client archived."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:787
+msgid "Client restored."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:788
+msgid "Client deleted."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:789
+msgid "This client has documents against it and cannot be deleted. Archive it instead."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:790
+msgid "Some clients were deleted. The rest have documents against them and were kept."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:791
+#: src/Admin/Screen/Documents.php:1958
+#: src/Admin/Screen/Settings.php:2514
+msgid "Not saved. Correct the fields marked below."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:792
+msgid "Not saved. This appears to match an existing client."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:793
+msgid "Added to People."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:794
+msgid "Nobody was added. Check the email address."
+msgstr ""
+
+#: src/Admin/Screen/Clients.php:795
+msgid "Removed from People."
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:123
+#: src/Import/Csv/Fields.php:372
+msgid "Totals"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:127
+msgid "Needs attention"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:128
+msgid "Recent activity"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:131
+msgid "Invoiced and paid"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:158
+#: src/Admin/Screen/Dashboard.php:783
+#: src/Admin/Screen/Settings.php:1306
+msgid "Create your first invoice"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:173
+msgid "Most overdue"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:186
+msgid "Open the Polite Reminder dashboard"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:231
+msgid "Awaiting reply"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:242
+msgid "Paid this month"
+msgstr ""
+
+#. translators: %s: an amount.
+#: src/Admin/Screen/Dashboard.php:245
+#, php-format
+msgid "%s last month"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:268
+msgid "Nothing needs you right now."
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:314
+msgid "All overdue invoices"
+msgstr ""
+
+#. translators: %s: how many, with the noun, e.g. "3 invoices".
+#. translators: %s: how many, with the noun, e.g. "3 estimates".
+#. translators: %s: the name of an email, such as "Invoice Available".
+#: src/Admin/Screen/Dashboard.php:332
+#: src/Admin/Screen/Dashboard.php:338
+#: src/Admin/Screen/Dashboard.php:439
+#, php-format
+msgid "%s not sent"
+msgstr ""
+
+#. translators: %s: how many, with the noun, e.g. "3 estimates".
+#: src/Admin/Screen/Dashboard.php:334
+#, php-format
+msgid "%s accepted, not yet invoiced"
+msgstr ""
+
+#. translators: %s: how many, with the noun, e.g. "3 estimates".
+#: src/Admin/Screen/Dashboard.php:336
+#, php-format
+msgid "%s expiring within 7 days"
+msgstr ""
+
+#. translators: %s: a number of days.
+#: src/Admin/Screen/Dashboard.php:385
+#, php-format
+msgid "%s day late"
+msgid_plural "%s days late"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of emails.
+#: src/Admin/Screen/Dashboard.php:411
+#, php-format
+msgid "%s email could not be sent"
+msgid_plural "%s emails could not be sent"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/Dashboard.php:413
+#: src/Admin/Screen/Dashboard.php:441
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %s: an amount.
+#: src/Admin/Screen/Dashboard.php:513
+#, php-format
+msgid "%s refunded."
+msgstr ""
+
+#. translators: 1: an amount; 2: how it was paid, such as "bank transfer".
+#: src/Admin/Screen/Dashboard.php:516
+#, php-format
+msgid "%1$s received by %2$s."
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:574
+msgid "Nothing yet."
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:613
+msgid "Opened for the first time."
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:615
+#: src/Domain/DocumentStatus.php:152
+#: src/Front/View/DocumentPage.php:980
+msgid "Declined"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:615
+#: src/Repository/DocumentRepository.php:646
+msgid "The client declined it."
+msgstr ""
+
+#. translators: 1: a month; 2: invoiced to date; 3: paid to date; 4: the difference.
+#: src/Admin/Screen/Dashboard.php:694
+#, php-format
+msgid "%1$s — invoiced %2$s, paid %3$s, owed %4$s"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:710
+msgid "Owed"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:731
+msgid "Paid this week"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:732
+msgid "Paid last week"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:733
+msgid "Paid month to date"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:734
+msgid "Paid last month"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:735
+msgid "Paid year to date"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:736
+msgid "Paid last year"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:773
+msgid "No data yet"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:785
+#: src/Admin/Screen/Settings.php:1382
+msgid "Getting started"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:815
+msgid "Today"
+msgstr ""
+
+#: src/Admin/Screen/Dashboard.php:816
+msgid "Yesterday"
+msgstr ""
+
+#. translators: %s: a number of days.
+#: src/Admin/Screen/Dashboard.php:819
+#, php-format
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/Documents.php:158
+msgid "Issued. The email could not be sent."
+msgstr ""
+
+#. translators: %s: what the business calls estimates, plural.
+#: src/Admin/Screen/Documents.php:180
+#, php-format
+msgid "%s per page"
+msgstr ""
+
+#. translators: %s: what the business calls estimates, lower case and plural.
+#: src/Admin/Screen/Documents.php:230
+#: src/Admin/Screen/Documents.php:365
+#: src/Admin/Screen/Documents.php:1619
+#: src/Admin/Screen/Documents.php:1811
+#, php-format
+msgid "You do not have permission to manage %s."
+msgstr ""
+
+#. translators: %s: what the business calls estimates, lower case and plural.
+#: src/Admin/Screen/Documents.php:339
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %d: how many form fields the server accepts.
+#: src/Admin/Screen/Documents.php:388
+#, php-format
+msgid "Nothing was saved. The server accepts %d fields in one save and this document has more. The host can raise the limit, max_input_vars."
+msgstr ""
+
+#. translators: 1: the name of a notification. 2: a list of email addresses.
+#: src/Admin/Screen/Documents.php:636
+#: src/Mail/Notifier.php:244
+#, php-format
+msgid "%1$s sent to %2$s."
+msgstr ""
+
+#. translators: 1: previous status, 2: new status.
+#: src/Admin/Screen/Documents.php:698
+#, php-format
+msgid "Status changed from %1$s to %2$s."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:719
+#: src/Domain/ClientDiff.php:67
+#: src/Domain/DocumentDiff.php:103
+msgid "not set"
+msgstr ""
+
+#. translators: %d: the id of a client record that is no longer there.
+#: src/Admin/Screen/Documents.php:726
+#, php-format
+msgid "a client no longer on record (#%d)"
+msgstr ""
+
+#. translators: %s: the file's name.
+#: src/Admin/Screen/Documents.php:754
+#, php-format
+msgid "Attached %s."
+msgstr ""
+
+#. translators: %s: the file's name.
+#: src/Admin/Screen/Documents.php:756
+#, php-format
+msgid "Removed the attachment %s."
+msgstr ""
+
+#. translators: %d: the media library id of a file that is no longer there.
+#: src/Admin/Screen/Documents.php:770
+#, php-format
+msgid "a file that is no longer in the library (#%d)"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:802
+msgid "Line added"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:824
+msgid "Line removed"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:891
+msgid "description"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:895
+msgid "quantity"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:896
+msgid "rate"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:897
+msgid "tax rate"
+msgstr ""
+
+#. translators: 1: the line, by its description. 2: what changed on it, such as "quantity".
+#: src/Admin/Screen/Documents.php:909
+#, php-format
+msgid "%1$s — %2$s"
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:937
+msgid "a line with no description"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1019
+#, php-format
+msgid "Choose a client for this %s."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1046
+msgid "That is not a date."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1093
+#, php-format
+msgid "That is not a status a %s can be set to."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1099
+#, php-format
+msgid "An issued %s cannot be put back to draft. Archive it instead."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1117
+msgid "That amount could not be read. Type it as 1500 or 1500.00."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1155
+msgid "A draft has no number. It is given one when it is issued."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1164
+msgid "Another document already has that number."
+msgstr ""
+
+#. translators: 1: an amount, 2: how it was paid.
+#: src/Admin/Screen/Documents.php:1406
+#, php-format
+msgid "Payment recorded: %1$s by %2$s."
+msgstr ""
+
+#. translators: %s: an amount.
+#: src/Admin/Screen/Documents.php:1470
+#, php-format
+msgid "Payment removed: %s."
+msgstr ""
+
+#. translators: 1: what was typed. 2: the line's number.
+#: src/Admin/Screen/Documents.php:1495
+#, php-format
+msgid "“%1$s” on line %2$d could not be read as a number. Type it as 1500 or 1500.00."
+msgstr ""
+
+#. translators: %s: a document number, or "Invoice (draft)".
+#: src/Admin/Screen/Documents.php:1721
+#: src/Repository/DocumentRepository.php:903
+#, php-format
+msgid "Draft invoice raised: %s."
+msgstr ""
+
+#. translators: %s: the estimate this came from.
+#: src/Admin/Screen/Documents.php:1729
+#, php-format
+msgid "Raised from %s."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1924
+#: src/Admin/Screen/Documents.php:1925
+#, php-format
+msgid "%s saved."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1926
+msgid "Saved. The link ending is already in use by another document and was not changed."
+msgstr ""
+
+#. translators: %d: the fewest characters a link ending can have.
+#: src/Admin/Screen/Documents.php:1930
+#, php-format
+msgid "Saved. A link ending needs at least %d letters or numbers, so it was not changed."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1932
+msgid "Notification sent. Recipients are listed in the document history."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1933
+msgid "Saved. No message was sent: no recipient was selected."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1940
+msgid "Saved. The message could not be sent. Most hosts require an SMTP plugin before outgoing mail will be delivered. Use the test under Settings, Notifications to confirm."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1941
+#, php-format
+msgid "%s issued and numbered."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1942
+#, php-format
+msgid "%s issued and numbered. The email could not be sent. Most hosts require an SMTP plugin before outgoing mail will be delivered. Use the test under Settings, Notifications to confirm."
+msgstr ""
+
+#. translators: 1: what the business calls an estimate. 2: a list of email addresses.
+#: src/Admin/Screen/Documents.php:1943
+#, php-format
+msgid "%1$s issued and sent to %2$s."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1944
+#, php-format
+msgid "That %s already has a number."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1945
+msgid "Marked as accepted."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1946
+msgid "Marked as declined."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1947
+#, php-format
+msgid "%s deleted."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1948
+#, php-format
+msgid "An issued %s is archived, not deleted: its number and its payments stay on record."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1949
+msgid "Drafts were deleted. Issued documents were kept: they are archived, not deleted."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1950
+msgid "Copied. This is the new draft; the original is unchanged."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1951
+#, php-format
+msgid "Draft created from the accepted %s."
+msgstr ""
+
+#. translators: 1: what the business calls an estimate, lower case. 2: what it calls an invoice, with its article: "an invoice".
+#: src/Admin/Screen/Documents.php:1952
+#, php-format
+msgid "Only an accepted %1$s becomes %2$s."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1954
+#, php-format
+msgid "%s archived."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Documents.php:1955
+#, php-format
+msgid "%s restored to its previous status."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1956
+#, php-format
+msgid "That %s no longer exists."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/Screen/Documents.php:1957
+msgid "This document cannot be opened without the add-on it was made with."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1982
+msgid "Payment reminder sent. Recipients are listed in the document history."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1983
+msgid "No reminder was sent: nobody on this client receives payment reminders."
+msgstr ""
+
+#: src/Admin/Screen/Documents.php:1984
+msgid "The reminder could not be sent. Most hosts require an SMTP plugin before outgoing mail will be delivered. Use the test under Settings, Notifications to confirm."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:104
+msgid "Getting Started"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:135
+#: src/Admin/Screen/Settings.php:1170
+msgid "Licensing"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:153
+msgid "General Settings"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:157
+msgid "Company Info"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:175
+msgid "Localisation"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:189
+#: src/Admin/Screen/Settings.php:2711
+msgid "Templates"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Settings.php:195
+#, php-format
+msgid "%s Defaults"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:213
+msgid "Invoice Defaults"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:226
+msgid "Payment Processors"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:233
+#: src/Admin/Screen/Settings.php:1077
+#: src/Admin/Screen/Settings.php:1127
+msgid "Bank Details"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:242
+msgid "Notifications"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:246
+#: src/Admin/Screen/Settings.php:2104
+msgid "Support"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:364
+msgid "Choose a logo"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:365
+msgid "Use this logo"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:366
+#: src/Admin/View/DocumentForm.php:540
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:388
+#: src/Admin/View/DocumentForm.php:2260
+msgid "Web address to link to"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:400
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:440
+msgid "A currency is three letters, like GBP, EUR or USD."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:453
+msgid "The decimal point and the thousands separator cannot be the same character."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:473
+msgid "A tax rate is a number, like 20 or 5.5."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:478
+msgid "Every tax needs a rate."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:937
+#: src/Admin/Screen/Settings.php:1862
+#: src/Admin/Screen/Settings.php:2041
+#: src/Admin/Screen/Tools.php:187
+#: src/Admin/View/ClientSummary.php:182
+#: src/Admin/View/DeleteDataPage.php:99
+#: src/Admin/View/DocumentForm.php:713
+msgid "Save"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:988
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1043
+msgid "Your business"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1078
+msgid "Your bank details, printed on each invoice for payment by transfer."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1095
+#: src/Admin/Screen/Settings.php:1658
+msgid "Off"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1096
+msgid "Not set up"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1100
+msgid "Payment processors"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1153
+msgid "Quote, invoice and get paid."
+msgstr ""
+
+#. translators: 1: what the business calls estimates, lower case and plural; 2: invoices, likewise.
+#: src/Admin/Screen/Settings.php:1159
+#, php-format
+msgid "Create %1$s and %2$s here in WordPress. Your clients open them in a browser and accept them online, on a page carrying your name and your logo."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1168
+msgid "Get started"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1185
+#: src/Admin/View/DocumentForm.php:689
+msgid "Download PDF"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Settings.php:1193
+#, php-format
+msgid "%s accepted"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1195
+msgid "Payment recorded"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, with "a" or "an".
+#. translators: %s: what the business calls an invoice, lower case.
+#: src/Admin/Screen/Settings.php:1205
+#: src/Support/Words.php:69
+#, php-format
+msgid "Create %s"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1206
+msgid "Build it line by line and send your client a link. They can view it online, download the PDF, and accept or decline it."
+msgstr ""
+
+#. translators: %s: what the business calls an invoice, with "a" or "an".
+#: src/Admin/Screen/Settings.php:1211
+#, php-format
+msgid "Turn it into %s"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1212
+msgid "One click when they accept, with nothing retyped — the same lines, the same wording, your numbering."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1216
+msgid "Get paid"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1217
+msgid "Print your bank details on the invoice, record transfers and part payments against it, and send a reminder when one is late."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1221
+msgid "How it works"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1266
+msgid "Add your business details"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1267
+msgid "The name, address and registration printed at the top of every document."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1272
+msgid "Add your logo"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1273
+msgid "Optional, though it is the first thing a client sees."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1287
+msgid "Set your currency and tax"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1288
+msgid "The currency every amount is shown in, and the tax rates offered on each line."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1293
+msgid "Add your bank details"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1294
+msgid "Printed at the foot of every invoice, for clients paying by bank transfer."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1300
+msgid "Send a test notification"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1301
+msgid "Confirms that this site can deliver email to your clients."
+msgstr ""
+
+#. translators: %s: what the business calls estimates, lower case and plural.
+#: src/Admin/Screen/Settings.php:1309
+#, php-format
+msgid "Or begin with %s, if the work is not yet agreed."
+msgstr ""
+
+#. translators: 1: steps finished, 2: steps in all.
+#: src/Admin/Screen/Settings.php:1390
+#, php-format
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1499
+msgid "Automatic notifications"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1507
+msgid "Standard Settings"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1515
+msgid "Test Notifications"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1556
+msgid "No SMTP plugin is detected on this site."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1557
+msgid "Without one, WordPress sends email through the web server, and many hosts deliver it unreliably or not at all."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1558
+msgid "Install an SMTP plugin to send through a mail service. Widely used plugins:"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1591
+#: src/Admin/Screen/Settings.php:1778
+msgid "To your client"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1592
+#: src/Admin/Screen/Settings.php:1717
+#: src/Admin/Screen/Settings.php:1779
+msgid "To you"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1642
+#: src/Admin/Screen/Settings.php:1660
+#: src/Admin/Screen/Settings.php:1748
+msgid "customised"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1658
+msgid "On"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1674
+msgid "From name"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1693
+msgid "From email"
+msgstr ""
+
+#. translators: %s: the business email address.
+#: src/Admin/Screen/Settings.php:1701
+#, php-format
+msgid "Notification email is sent from this address on your site's own domain. Replies are delivered to your business email, %s."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1708
+msgid "Admin notifications"
+msgstr ""
+
+#. translators: %s: the heading of the business-facing group on the notification list.
+#: src/Admin/Screen/Settings.php:1716
+#, php-format
+msgid "The notifications listed under “%s” are delivered to this address."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1724
+msgid "Email format"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1731
+msgid "HTML"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1733
+msgid "Plain Text"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1736
+msgid "Each notification has a separate template for each format. The editor shows the template for the format selected here."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1741
+#: src/Admin/Screen/Settings.php:1854
+msgid "Email layout"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1746
+msgid "Edit Email Layout"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1762
+#: src/Admin/View/DocumentForm.php:1565
+msgid "Notification"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1766
+msgid "Select a notification"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1810
+#: src/Admin/View/DocumentForm.php:1594
+msgid "Send to"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1822
+#: src/Admin/Screen/Settings.php:1867
+#: src/Admin/Screen/Settings.php:2048
+msgid "Send Test"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1834
+msgid "Back to Notifications"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1842
+msgid "Email Layout"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1848
+msgid "This layout wraps every HTML notification. [content] is replaced with the notification's message and must remain in the layout."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1873
+#: src/Admin/Screen/Settings.php:2054
+msgid "Reset to Default"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1883
+msgid "Layout Shortcodes"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1886
+msgid "The notification's message. Required."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1887
+msgid "The email's subject line."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1888
+msgid "The line an inbox shows beside the subject."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1889
+msgid "Your logo. Your business name where no logo is set."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1890
+#: src/Mail/Tokens.php:65
+msgid "Your business name."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1891
+msgid "Your business name, email and telephone number."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1892
+msgid "Your accent colour, as a hex value."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1893
+msgid "White or near-black, whichever reads on the accent."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1944
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1949
+msgid "Send automatically"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1972
+#: src/Admin/View/DocumentEditor.php:69
+#: src/Import/Csv/Fields.php:298
+#: src/Support/Settings.php:334
+msgid "Subject"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1986
+msgid "Attachment"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:1991
+msgid "Attach the PDF"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2001
+msgid "Message (Plain Text)"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2002
+msgid "Message (HTML)"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2033
+msgid "A link with class=\"button\" is styled as a button. A table is styled as a details list, with the label in a th and the value in a td."
+msgstr ""
+
+#. translators: %s: the name of a notification.
+#: src/Admin/Screen/Settings.php:2066
+#, php-format
+msgid "%s Shortcodes"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2080
+msgid "Use these shortcodes to customise the message. Anything in brackets that is not listed here is left as typed."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2107
+#: src/Admin/Screen/Settings.php:2604
+#: src/Admin/View/ClientFields.php:155
+#: src/Admin/View/ClientPeople.php:255
+#: src/Domain/ClientDiff.php:56
+#: src/Import/Csv/Fields.php:193
+#: src/Mail/SentLog.php:64
+msgid "Email"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2112
+#: src/Admin/Screen/Settings.php:2621
+#: src/Admin/View/ClientFields.php:157
+#: src/Domain/ClientDiff.php:58
+#: src/Import/Csv/Fields.php:203
+msgid "Website"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2135
+msgid "Ticket"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2139
+msgid "Open a support ticket"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2153
+msgid "Support information"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2163
+msgid "Copy for support"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2378
+msgid "This is a test. The note from the Send panel would appear here."
+msgstr ""
+
+#. translators: %s: the business name.
+#: src/Admin/Screen/Settings.php:2395
+#, php-format
+msgid "Test message from %s"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2399
+msgid "This is a test"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2401
+msgid "This test message was sent from the Polite Reminder settings screen on your site."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2402
+msgid "If it has arrived in an inbox rather than a spam folder, estimates, invoices and reminders will be delivered the same way."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2405
+msgid "Sent from"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2406
+msgid "Replies go to"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2408
+msgid "No other recipient received this message."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2423
+#: src/Admin/Screen/Tools.php:354
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2430
+msgid "Layout updated."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2437
+msgid "Layout reset to its default."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2444
+msgid "The layout was not saved. It must contain [content], which is replaced with each notification's message."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2451
+msgid "Notification updated."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2458
+msgid "Notification reset to its default."
+msgstr ""
+
+#. translators: %s: an email address.
+#: src/Admin/Screen/Settings.php:2473
+#, php-format
+msgid "Test message sent to %s. If it does not arrive within a few minutes, check the spam folder."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2496
+msgid "WordPress could not send the test message. Most hosts require an SMTP plugin before outgoing mail will be delivered. No other notification will be sent until that is configured."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2534
+msgid "Business name"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2564
+#: src/Admin/View/ClientFields.php:131
+#: src/Import/Csv/Fields.php:208
+msgid "Address line 1"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2565
+#: src/Admin/View/ClientFields.php:132
+#: src/Import/Csv/Fields.php:213
+msgid "Address line 2"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2566
+#: src/Admin/View/ClientFields.php:133
+msgid "City"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2576
+#: src/Admin/View/ClientFields.php:146
+#: src/Front/Router.php:380
+#: src/Import/Csv/Fields.php:233
+msgid "Country"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2583
+#: src/Admin/Ui.php:253
+#: src/Admin/View/DocumentForm.php:551
+msgid "Not set"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2615
+#: src/Admin/View/ClientFields.php:156
+#: src/Domain/ClientDiff.php:57
+#: src/Import/Csv/Fields.php:198
+msgid "Phone"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2631
+msgid "Small print"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2634
+msgid "Company No. 01234567 · Tax No. 123456789"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2635
+msgid "Printed in the footer of every document."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2645
+msgid "Printed at the foot of every document. Bank details, card terms and similar."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2651
+msgid "Show it on"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2659
+msgid "Invoices only"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2660
+msgid "Invoices and estimates"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2683
+#: src/Admin/Screen/Settings.php:2688
+#: src/Front/View/DocumentPage.php:2399
+#: src/Support/Settings.php:341
+msgid "Payment details"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2765
+msgid "Your key"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2769
+msgid "Install Polite Reminder Pro to enter your licence key."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2771
+msgid "Download Polite Reminder Pro from your account."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2779
+msgid "What each plan includes"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2801
+msgid "Free"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2802
+msgid "Standard"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2804
+#: src/Admin/View/ClientFields.php:120
+#: src/Domain/ClientDiff.php:92
+msgid "Business"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2805
+msgid "Agency"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2811
+msgid "All the essentials to get started."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2812
+msgid "Extended functionality for freelancers."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2813
+msgid "For businesses: every feature, with priority support."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2814
+msgid "For agencies and developers: every feature, for your clients' sites."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2819
+msgid "Estimates and invoices"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2820
+msgid "Client records and contacts"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2821
+msgid "A PDF of every document"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2822
+msgid "A shareable link for every document"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2823
+msgid "Email notifications"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2824
+msgid "Payments recorded manually"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2825
+msgid "Payment reminders sent by hand"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2826
+msgid "Attachments on documents"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2827
+msgid "Password-protected documents"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2828
+msgid "Your logo and business details throughout"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2829
+msgid "Your own colours and fonts"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2830
+msgid "Import from other invoicing software"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2831
+msgid "Automatic payment reminders"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2832
+msgid "Card payments through Stripe"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2833
+msgid "PayPal payments"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2834
+msgid "Payment receipts"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2835
+msgid "Comments on lines"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2836
+msgid "Document templates"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2837
+msgid "Pre-defined line items"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2838
+msgid "Optional items on estimates"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2839
+msgid "Deposits and pro-forma invoices"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2840
+msgid "Recurring invoices"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2841
+msgid "Credit notes"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2842
+msgid "Projects"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2843
+msgid "Time and expenses"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2844
+msgid "Client area"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2845
+msgid "WooCommerce checkout"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2846
+msgid "Signature on acceptance"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2847
+msgid "Client statements"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2848
+msgid "Reports"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2849
+msgid "Exports for Xero, QuickBooks Online and FreeAgent"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2850
+msgid "Priority support"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2909
+msgid "Your plan"
+msgstr ""
+
+#. translators: %s: the name of a plan, such as Standard.
+#: src/Admin/Screen/Settings.php:2924
+#, php-format
+msgid "Get %s"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2927
+#: src/Admin/Screen/Settings.php:3006
+#: src/Front/View/DocumentPage.php:802
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2942
+msgid "Recommended"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2964
+msgid "Included"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2965
+msgid "Not included"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2974
+msgid "Any"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:2980
+msgid "Sites per licence"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3005
+msgid "Compare the plans in full"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3007
+msgid "Prices are shown on the Polite Reminder website."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3036
+#: src/Import/Csv/Fields.php:288
+msgid "Currency"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3042
+msgid "Code"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3047
+msgid "Three letters."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3053
+msgid "Symbol"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3065
+msgid "before the amount"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3067
+msgid "after the amount"
+msgstr ""
+
+#. translators: %s: the symbol the currency code carries, such as "£".
+#: src/Admin/Screen/Settings.php:3072
+#, php-format
+msgid "Left empty, the currency code brings its own: %s."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3079
+msgid "Separators"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3090
+msgid "decimal"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3092
+msgid "thousands"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3094
+msgid "places"
+msgstr ""
+
+#. translators: %s: an amount formatted as the settings currently give it.
+#: src/Admin/Screen/Settings.php:3128
+#, php-format
+msgid "Left empty, this site's language decides. An amount currently reads as %s."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3146
+#: src/Admin/View/DocumentEditor.php:578
+#: src/Front/View/DocumentPage.php:2110
+#: src/Front/View/DocumentPage.php:2301
+#: src/Support/Region.php:165
+msgid "Tax"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3183
+msgid "Add a tax"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3192
+msgid "Available to select per line item or on the document footer."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3198
+msgid "Dates and paper"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3204
+msgid "Date format"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3226
+msgid "Paper size"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3236
+msgid "A4"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3238
+msgid "US Letter"
+msgstr ""
+
+#. translators: %s: what the business calls this kind of document.
+#: src/Admin/Screen/Settings.php:3265
+#, php-format
+msgid "%s numbers"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3280
+msgid "then"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3282
+msgctxt "between the width of a number and where the series starts"
+msgid "digits, starting at"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3294
+#: src/Admin/Screen/Settings.php:3448
+msgid "Numbering and naming"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3302
+msgid "Call an estimate"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3326
+msgid "Validity"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3330
+msgid "An estimate is valid for"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3332
+#: src/Admin/Screen/Settings.php:3474
+msgid "days"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/Screen/Settings.php:3340
+#, php-format
+msgid "%s Acceptance Actions"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3375
+msgid "Disable Invoice Creation"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3378
+msgid "After an estimate is accepted an invoice is created. Checking this option will disable that action."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3388
+msgid "Redirect to Invoice"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3391
+msgid "After an estimate is accepted an invoice is created. This will redirect the client to the new invoice."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3427
+#: src/Admin/Screen/Settings.php:3493
+#: src/Admin/View/ClientActivity.php:52
+#: src/Admin/View/DocumentForm.php:1884
+#: src/Domain/DocumentDiff.php:85
+#: src/Front/View/DocumentPage.php:627
+#: src/Import/Csv/Fields.php:303
+#: src/Support/Settings.php:339
+msgid "Notes"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Admin/Screen/Settings.php:3430
+#, php-format
+msgid "Notes shown on every new %s"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Admin/Screen/Settings.php:3437
+#, php-format
+msgid "Terms shown on every new %s"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3468
+#: src/Admin/View/DocumentForm.php:1296
+#: src/Admin/View/DocumentForm.php:1966
+#: src/Import/Csv/Fields.php:401
+msgid "Payment"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3472
+msgid "An invoice is due in"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3496
+msgid "Notes shown on every new invoice"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3503
+msgid "Terms shown on every new invoice"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3544
+#: src/Admin/View/DocumentEditor.php:377
+#: src/Admin/View/DocumentEditor.php:650
+msgid "Formatting"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3548
+#: src/Admin/View/DocumentEditor.php:381
+#: src/Admin/View/DocumentEditor.php:654
+msgid "Bold"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3549
+#: src/Admin/View/DocumentEditor.php:382
+#: src/Admin/View/DocumentEditor.php:655
+msgid "Italic"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3550
+#: src/Admin/View/DocumentEditor.php:383
+#: src/Admin/View/DocumentEditor.php:656
+msgid "Underline"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3551
+#: src/Admin/View/DocumentEditor.php:384
+#: src/Admin/View/DocumentEditor.php:657
+msgid "Bulleted list"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3552
+#: src/Admin/View/DocumentEditor.php:385
+#: src/Admin/View/DocumentEditor.php:658
+msgid "Numbered list"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3553
+#: src/Admin/View/DocumentEditor.php:386
+#: src/Admin/View/DocumentEditor.php:659
+msgid "Insert link"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3615
+msgid "No logo yet"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3624
+msgid "Choose logo"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3625
+#: src/Admin/View/ClientPeople.php:193
+#: src/Admin/View/CsvImportPage.php:110
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3631
+msgid "Printed top right on every document. A landscape image reproduces better than a portrait one."
+msgstr ""
+
+#. translators: 1: image width in pixels, 2: image height in pixels.
+#: src/Admin/Screen/Settings.php:3663
+#, php-format
+msgid "This file is %1$d × %2$d pixels."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3675
+msgid "Sufficient resolution for print."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3676
+msgid "A file of around 900 pixels wide or more will display larger and print sharply."
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3733
+msgid "What the tax is called"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3734
+msgid "at"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3736
+msgid "Tax rate, as a percentage"
+msgstr ""
+
+#: src/Admin/Screen/Settings.php:3737
+msgid "Remove this tax"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:100
+msgid "The check stopped before it finished."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:102
+msgid "The undo stopped before it finished."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:118
+#: src/Admin/Screen/Tools.php:466
+#: src/Admin/View/DeleteDataPage.php:144
+msgid "Export"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:119
+#: src/Admin/View/ImportPage.php:44
+#: src/Admin/View/ImportPage.php:90
+msgid "Import"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:124
+msgid "Delete Data"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:143
+msgid "Import and export estimates, invoices, clients and payments."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:302
+msgid "No files"
+msgstr ""
+
+#. translators: 1: a number of files, e.g. "2 files"; 2: a number of rows, e.g. "4,076 rows".
+#: src/Admin/Screen/Tools.php:305
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#. translators: %s: a number of files.
+#: src/Admin/Screen/Tools.php:307
+#, php-format
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of rows.
+#: src/Admin/Screen/Tools.php:309
+#: src/Admin/View/CsvImportPage.php:104
+#, php-format
+msgid "%s row"
+msgid_plural "%s rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/Tools.php:311
+msgid "Choose files"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:311
+#: src/Front/View/DocumentPage.php:416
+msgid "Open"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:324
+msgid "DELETE"
+msgstr ""
+
+#. translators: %s: a number of records.
+#: src/Admin/Screen/Tools.php:336
+#: src/Admin/Screen/Tools.php:476
+#, php-format
+msgid "%s record"
+msgid_plural "%s records"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/Tools.php:346
+msgid "All records were deleted."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:350
+msgid "Nothing was deleted."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:370
+msgid "Records"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:371
+msgid "Clients, estimates, invoices, payments and their history"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:375
+msgid "Company info, defaults, notifications, and appearance"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:460
+msgid "All data was deleted."
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:478
+msgid "Download CSV"
+msgstr ""
+
+#: src/Admin/Screen/Tools.php:505
+msgid "There is no such export."
+msgstr ""
+
+#: src/Admin/StatusUpdate.php:62
+msgid "That is not a status this document can be set to."
+msgstr ""
+
+#. translators: %s: section title.
+#: src/Admin/Ui.php:170
+#, php-format
+msgid "Toggle panel: %s"
+msgstr ""
+
+#: src/Admin/View/Chart.php:46
+msgid "Nothing was invoiced during this period."
+msgstr ""
+
+#. translators: %s: the amount between two gridlines.
+#: src/Admin/View/Chart.php:184
+#, php-format
+msgid "Gridlines every %s"
+msgstr ""
+
+#: src/Admin/View/Chart.php:223
+#: src/Admin/View/Chart.php:371
+#: src/Admin/View/Chart.php:477
+msgid "No data for this period."
+msgstr ""
+
+#: src/Admin/View/Chart.php:540
+msgid "Nothing is outstanding."
+msgstr ""
+
+#. translators: %s: a percentage without its sign.
+#: src/Admin/View/Chart.php:575
+#, php-format
+msgid "%s%%"
+msgstr ""
+
+#: src/Admin/View/ClientActivity.php:38
+#: src/Admin/View/DocumentForm.php:1643
+#: src/Admin/View/DocumentForm.php:1694
+msgid "Add a note"
+msgstr ""
+
+#: src/Admin/View/ClientActivity.php:50
+#: src/Admin/View/DocumentForm.php:1909
+msgid "Everything"
+msgstr ""
+
+#: src/Admin/View/ClientActivity.php:52
+#: src/Admin/View/DocumentForm.php:1885
+msgid "Edits"
+msgstr ""
+
+#. translators: %d: how many entries there are.
+#: src/Admin/View/ClientActivity.php:93
+#, php-format
+msgid "Show all %d"
+msgstr ""
+
+#: src/Admin/View/ClientActivity.php:113
+#: src/Admin/View/DocumentForm.php:1961
+msgid "Created"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:86
+msgid "This is almost certainly a client you already have"
+msgid_plural "This is almost certainly one of these clients"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/View/ClientFields.php:87
+msgid "This may match an existing client"
+msgstr ""
+
+#. translators: %s: a list of reasons, such as "the same email address".
+#: src/Admin/View/ClientFields.php:99
+#, php-format
+msgid "Has %s."
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:108
+msgid "This is a different client. Save anyway"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:118
+#: src/Domain/ClientDiff.php:53
+msgid "Type"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:127
+#: src/Admin/View/ClientSummary.php:259
+msgid "Full name"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:127
+#: src/Admin/View/ClientSummary.php:258
+msgid "Company name"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:147
+msgid "— Select —"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:154
+#: src/Domain/ClientDiff.php:55
+#: src/Import/Csv/Fields.php:177
+msgid "Contact name"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:166
+#: src/Domain/ClientDiff.php:60
+#: src/Import/Csv/Fields.php:238
+msgid "Tax number"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:169
+msgid "Payment terms (days)"
+msgstr ""
+
+#. translators: 1: all but the last item, comma separated. 2: the last item.
+#: src/Admin/View/ClientFields.php:201
+#, php-format
+msgid "%1$s and %2$s"
+msgstr ""
+
+#: src/Admin/View/ClientFields.php:202
+msgid ", "
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:106
+msgid "Person"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:107
+msgid "Emails"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:139
+msgid "Main contact"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:140
+msgid "account missing"
+msgstr ""
+
+#. translators: %s: a person's name.
+#: src/Admin/View/ClientPeople.php:189
+#, php-format
+msgid "Take %s off this client? They stop getting its emails."
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:223
+msgid "Everything the site sends"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:253
+msgid "Add someone"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:254
+#: src/Admin/View/DocumentEditor.php:153
+#: src/Domain/ClientDiff.php:54
+#: src/Import/Csv/Fields.php:169
+msgid "Name"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:277
+msgid "Or a user of this site"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:278
+msgid "Search by name, username or email"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:279
+msgid "Clear"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:286
+msgid "Add"
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:312
+msgid "That WordPress user no longer exists."
+msgstr ""
+
+#: src/Admin/View/ClientPeople.php:316
+msgid "That person is already on this client."
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:65
+msgid "Details"
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:69
+msgid "Billing"
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:77
+#: src/Admin/View/DocumentForm.php:123
+#: src/Admin/View/DocumentForm.php:1684
+msgid "History"
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:191
+msgid "Restore client"
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:191
+msgid "Archive client"
+msgstr ""
+
+#. translators: 1: the client's name. 2: what is attached, such as "4 invoices and 3 estimates".
+#: src/Admin/View/ClientSummary.php:237
+#, php-format
+msgid "%1$s has %2$s, so it cannot be deleted. Archive it instead."
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:255
+msgid "No matching users"
+msgstr ""
+
+#: src/Admin/View/ClientSummary.php:261
+msgid "That did not work. Check your connection and try again."
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:56
+#: src/Admin/View/DocumentForm.php:1892
+msgid "Files"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:77
+msgid "No file"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:80
+msgid "Choose file"
+msgstr ""
+
+#. translators: 1: columns matched, 2: columns in the file.
+#: src/Admin/View/CsvImportPage.php:89
+#, php-format
+msgid "%1$s of %2$s columns matched"
+msgstr ""
+
+#. translators: %s: the name of a field, or several.
+#: src/Admin/View/CsvImportPage.php:95
+#, php-format
+msgid "Not matched: %s"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:108
+msgid "Match columns"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:121
+#: src/Admin/View/ImportPage.php:51
+#: src/Domain/Payment.php:87
+msgid "Check"
+msgstr ""
+
+#. translators: 1: a kind of record, e.g. Invoices; 2: a file's name.
+#: src/Admin/View/CsvImportPage.php:147
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:168
+msgid "Required"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:171
+msgid "Not in this file"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:186
+msgid "Written as"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:189
+msgid "Day / Month / Year"
+msgstr ""
+
+#: src/Admin/View/CsvImportPage.php:192
+msgid "Month / Day / Year"
+msgstr ""
+
+#: src/Admin/View/DeleteDataPage.php:58
+#: src/Admin/View/DeleteDataPage.php:68
+#: src/Admin/View/DeleteDataPage.php:112
+msgid "Delete all records"
+msgstr ""
+
+#: src/Admin/View/DeleteDataPage.php:74
+#: src/Admin/View/DeleteDataPage.php:84
+#: src/Admin/View/DeleteDataPage.php:124
+msgid "Delete everything"
+msgstr ""
+
+#: src/Admin/View/DeleteDataPage.php:90
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: src/Admin/View/DeleteDataPage.php:97
+msgid "Delete all data"
+msgstr ""
+
+#. translators: 1: what an estimate is called, 2: what an invoice is called; both lower case.
+#: src/Admin/View/DeleteDataPage.php:117
+#, php-format
+msgid "Every client, %1$s, %2$s and payment on this site will be permanently deleted, with their history. Numbering will start again at 1."
+msgstr ""
+
+#. translators: 1: what an estimate is called, 2: what an invoice is called; both lower case.
+#: src/Admin/View/DeleteDataPage.php:129
+#, php-format
+msgid "Every client, %1$s, %2$s and payment on this site will be permanently deleted, with their history, along with every Polite Reminder setting."
+msgstr ""
+
+#: src/Admin/View/DeleteDataPage.php:171
+msgid "This cannot be undone."
+msgstr ""
+
+#. translators: %s: the word to type, in capitals.
+#: src/Admin/View/DeleteDataPage.php:179
+#, php-format
+msgid "Type %s to confirm"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:71
+msgid "What this is for"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:140
+msgid "Search or browse clients"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:142
+msgid "Choose a different client"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:152
+msgid "Add a new client"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:154
+msgid "Email (Optional)"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:155
+msgid "Add client"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:157
+msgid "Other details can be added on the client record."
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:197
+msgid "View client"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:323
+msgid "Their PO number"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:496
+msgid "Add a line"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:517
+#: src/Admin/View/DocumentEditor.php:895
+msgid "Line options"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:518
+msgid "Add a discount"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:539
+msgid "Task"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:540
+msgid "Product"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:542
+msgid "Expense"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:599
+msgid "Different per line…"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:629
+msgid "Move this line: use the arrow keys"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:660
+msgid "Insert image"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:678
+#: src/Import/Csv/Fields.php:327
+msgid "Description"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:679
+msgid "What is being supplied or done"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:738
+#: src/Front/View/DocumentPage.php:2103
+msgid "Unit"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:750
+msgid "Move this section: use the arrow keys"
+msgstr ""
+
+#. translators: %s: a discount code.
+#: src/Admin/View/DocumentEditor.php:802
+#: src/Front/View/DocumentPage.php:3039
+#: src/Import/Sources/GetPaid.php:479
+#: src/Import/Sources/SlicedInvoices.php:513
+msgid "Discount"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:804
+msgid "Discount in"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:805
+msgid "Discount percentage"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:806
+msgid "Discount amount"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:821
+msgid "Remove the discount"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:830
+#: src/Import/Csv/Fields.php:332
+msgid "Quantity"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:834
+#: src/Front/View/DocumentPage.php:2126
+#: src/Front/View/DocumentPage.php:2128
+msgid "Rate"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:854
+msgid "Tax rate"
+msgstr ""
+
+#: src/Admin/View/DocumentEditor.php:896
+msgid "Remove this line"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:114
+#: src/Admin/View/DocumentForm.php:935
+msgid "Information"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:115
+#: src/Admin/View/DocumentForm.php:1100
+#: src/Domain/DocumentDiff.php:83
+msgid "On acceptance"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:116
+#: src/Admin/View/DocumentForm.php:1216
+#: src/Admin/View/DocumentForm.php:1887
+#: src/Support/Export.php:62
+msgid "Payments"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:122
+#: src/Admin/View/DocumentForm.php:1651
+msgid "Send"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Admin/View/DocumentForm.php:340
+#: src/Admin/View/DocumentForm.php:368
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:536
+msgid "Permalink"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:539
+msgid "Copy the link"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:775
+msgid "Change the status"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:953
+#: src/Domain/DocumentDiff.php:76
+msgid "Document type"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:985
+#: src/Domain/DocumentDiff.php:87
+msgid "Link ending"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:998
+msgid "Password (Optional)"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1007
+msgid "If entered, the client needs it to open the link."
+msgstr ""
+
+#. translators: %s: the status it would go back to.
+#: src/Admin/View/DocumentForm.php:1045
+#, php-format
+msgid "Set the status back to %s to restore it."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1109
+msgid "Create"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1195
+msgid "Redirect the client to the document on acceptance"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1196
+msgid "The document is issued at once and can be viewed and paid. Otherwise it is created as a draft."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1233
+msgid "Balance"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1239
+msgid "Received"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1244
+msgid "No payments recorded."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1264
+msgid "Record a payment"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1296
+msgid "Refund"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1299
+msgid "Remove this payment"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1300
+msgid "Remove this payment? The document is saved with it gone."
+msgstr ""
+
+#. translators: %s: a date.
+#: src/Admin/View/DocumentForm.php:1363
+#, php-format
+msgid "Recorded %s"
+msgstr ""
+
+#. translators: 1: a date, 2: a person's name.
+#: src/Admin/View/DocumentForm.php:1365
+#, php-format
+msgid "Recorded %1$s by %2$s"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1395
+#: src/Front/View/DocumentPage.php:2114
+#: src/Import/Csv/Fields.php:411
+msgid "Amount"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1408
+msgid "Date received"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1427
+#: src/Import/Csv/Fields.php:422
+msgid "Method"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1433
+#: src/Domain/DocumentDiff.php:82
+#: src/Import/Csv/Fields.php:293
+#: src/Import/Csv/Fields.php:427
+msgid "Reference"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1459
+msgid "The document is saved with it. A negative amount is a refund."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1583
+#: src/Front/View/DocumentPage.php:1714
+#: src/Front/View/DocumentPage.php:3536
+msgid "From"
+msgstr ""
+
+#. translators: %s: an email address.
+#: src/Admin/View/DocumentForm.php:1588
+#, php-format
+msgid "Replies are delivered to %s."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1599
+msgid "No contacts are recorded for this client. Add one to their record, or enter an address below."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1628
+msgid "Another address"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1629
+msgid "someone@example.com"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1634
+msgid "Send me a copy"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1644
+msgid "Optional. Appears above the link in the message."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1645
+msgid "Included in this message only. Not stored on the document."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1652
+msgid "The document is saved before the message is sent."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1699
+msgid "Called to chase; revised prices to follow on Friday"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/View/DocumentForm.php:1708
+#, php-format
+msgid "Saved with the %s and never shown to the client."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1768
+msgid "No entries yet."
+msgstr ""
+
+#. translators: 1: which page, 2: how many pages, 3: how many entries altogether.
+#: src/Admin/View/DocumentForm.php:1841
+#, php-format
+msgid "Page %1$s of %2$s, %3$s entry"
+msgid_plural "Page %1$s of %2$s, %3$s entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/View/DocumentForm.php:1853
+msgid "Newer"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1854
+msgid "Older"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1888
+msgid "Credits"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1889
+#: src/Admin/View/DocumentForm.php:1968
+msgid "Deleted"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1890
+msgid "From the client"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1891
+msgid "Views"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1967
+msgid "Credit"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1970
+msgid "Viewed"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1971
+#: src/Support/Attachments.php:118
+msgid "File"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1993
+msgid "Remove this entry"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:1994
+msgid "Remove this entry from the history? This cannot be undone."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Admin/View/DocumentForm.php:2053
+#, php-format
+msgid "Created this %s."
+msgstr ""
+
+#. translators: %s: a document number, or "Invoice (draft)".
+#: src/Admin/View/DocumentForm.php:2148
+#, php-format
+msgid "Go to %s"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2199
+msgid "Raised from"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2200
+msgid "Invoiced as"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2262
+msgid "Choose an image"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2263
+msgid "Use this image"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2264
+#: src/Admin/View/DocumentForm.php:2302
+msgid "The media library is not available on this screen."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2268
+#: src/Front/View/DocumentPage.php:2208
+msgid "Subtotal"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2279
+#: src/Front/View/DocumentPage.php:2239
+msgid "Refunded"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2280
+#: src/Front/View/DocumentPage.php:2246
+msgid "Balance due"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2281
+msgid "The lines are at different tax rates. Apply this rate to all of them?"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2282
+msgid "Remove this line?"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2300
+msgid "Attach files to this document"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2301
+msgid "Attach"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2408
+msgid "No matching clients"
+msgstr ""
+
+#. translators: 1: how many are listed, 2: how many there are altogether.
+#: src/Admin/View/DocumentForm.php:2410
+#, php-format
+msgid "Showing %1$s of %2$s. Type to narrow the list."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2416
+msgid "The client could not be added."
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2418
+msgid "Add as a separate client"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2419
+msgid "Use this client"
+msgstr ""
+
+#: src/Admin/View/DocumentForm.php:2465
+msgid "There are unsaved changes. The page you are about to open will not include them. Continue?"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:50
+msgid "No records on this site"
+msgstr ""
+
+#. translators: %s: a date.
+#: src/Admin/View/ImportPage.php:57
+#, php-format
+msgid "Imported on %s"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:96
+msgid "Back to files"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:100
+msgid "No email is sent to clients."
+msgstr ""
+
+#. translators: 1: records done so far, 2: records in all.
+#: src/Admin/View/ImportPage.php:123
+#, php-format
+msgid "%1$s of %2$s records"
+msgstr ""
+
+#. translators: 1: a product's name, 2: a date.
+#: src/Admin/View/ImportPage.php:177
+#, php-format
+msgid "Imported from %1$s on %2$s."
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:195
+msgid "Numbering"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:205
+msgid "Change"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:221
+msgid "Check for new records"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:227
+msgid "Undo import"
+msgstr ""
+
+#. translators: %s: a number of records.
+#: src/Admin/View/ImportPage.php:246
+#, php-format
+msgid "%s checked"
+msgstr ""
+
+#. translators: %s: a number of records.
+#: src/Admin/View/ImportPage.php:248
+#, php-format
+msgid "%s imported"
+msgstr ""
+
+#. translators: 1: records done so far, 2: records in all.
+#. translators: 1: this sheet's number, 2: how many sheets there are.
+#: src/Admin/View/ImportPage.php:251
+#: src/Pdf/DocumentFile.php:141
+#, php-format
+msgid "%1$s of %2$s"
+msgstr ""
+
+#. translators: %s: a number of records.
+#: src/Admin/View/ImportPage.php:255
+#, php-format
+msgid "%s to check"
+msgstr ""
+
+#. translators: %s: a number of records.
+#: src/Admin/View/ImportPage.php:257
+#, php-format
+msgid "%s to import"
+msgstr ""
+
+#. translators: %s: a kind of record, plural, e.g. "Invoices".
+#: src/Admin/View/ImportPage.php:285
+#, php-format
+msgid "%s in the trash"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:291
+msgid "Payments that were not completed"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:292
+msgid "Payments for an invoice that is not imported"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:293
+msgid "Payments with an amount that could not be read"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:294
+msgid "Records that could not be saved"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:295
+msgid "Other records"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:296
+msgid "Documents with no client, imported under \"Client not known\""
+msgstr ""
+
+#. translators: %s: a product's name.
+#: src/Admin/View/ImportPage.php:298
+#, php-format
+msgid "Documents whose total differs from the total in %s"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:299
+msgid "Invoices marked as paid with a balance, settled with a payment for the balance"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:300
+msgid "Invoices marked as paid with no line items, given one line for the amount paid"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:301
+msgid "Documents with more paid than their total, imported as they were"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:325
+msgid "Already imported"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:332
+msgid "Not imported"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:336
+msgid "Imported with a change"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:344
+msgid "Download report"
+msgstr ""
+
+#: src/Admin/View/ImportPage.php:382
+msgid "Report"
+msgstr ""
+
+#. translators: %s: a number of clients.
+#: src/Admin/View/ImportPage.php:420
+#, php-format
+msgid "%s client"
+msgid_plural "%s clients"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of invoices.
+#: src/Admin/View/ImportPage.php:423
+#, php-format
+msgid "%s invoice"
+msgid_plural "%s invoices"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: a number of payments.
+#: src/Admin/View/ImportPage.php:425
+#, php-format
+msgid "%s payment"
+msgid_plural "%s payments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Domain/AcceptAction.php:156
+msgid "an invoice"
+msgstr ""
+
+#: src/Domain/AcceptAction.php:158
+msgid "nothing"
+msgstr ""
+
+#: src/Domain/AcceptAction.php:164
+msgid "Created as a draft to review before sending."
+msgstr ""
+
+#: src/Domain/AcceptAction.php:165
+msgid "No document is created automatically."
+msgstr ""
+
+#. translators: %s: what the site setting currently creates, such as "an invoice".
+#: src/Domain/AcceptAction.php:169
+#, php-format
+msgid "The site setting creates %s."
+msgstr ""
+
+#: src/Domain/Client.php:92
+msgid "(no name)"
+msgstr ""
+
+#: src/Domain/ClientDiff.php:59
+msgid "Billing address"
+msgstr ""
+
+#: src/Domain/ClientDiff.php:61
+msgid "Payment terms"
+msgstr ""
+
+#: src/Domain/ClientDiff.php:82
+msgid "site default"
+msgstr ""
+
+#. translators: %s: the document type, such as "Estimate".
+#: src/Domain/Document.php:459
+#, php-format
+msgid "%s (draft)"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:77
+#: src/Import/Csv/Fields.php:253
+msgid "Number"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:78
+msgid "Title"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:79
+#: src/Front/View/DocumentPage.php:1776
+#: src/Front/View/DocumentPage.php:1787
+#: src/Import/Csv/Fields.php:261
+#: src/Import/Csv/Fields.php:417
+msgid "Date"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:84
+msgid "Redirect on acceptance"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:88
+#: src/Front/View/DocumentPage.php:407
+msgid "Password"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:129
+msgid "none"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:130
+msgid "set"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:140
+msgid "on"
+msgstr ""
+
+#: src/Domain/DocumentDiff.php:141
+msgid "off"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:150
+#: src/Support/Settings.php:276
+msgid "Pending"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:151
+#: src/Front/View/DocumentPage.php:979
+msgid "Accepted"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:155
+#: src/Front/View/DocumentPage.php:981
+msgid "Expired"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:157
+#: src/Support/Settings.php:277
+msgid "Part paid"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:158
+msgid "Draft"
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:184
+msgid "Issued. Awaiting payment."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:188
+msgid "Issued. Awaiting the client's answer."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:189
+msgid "Accepted by the client."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:190
+msgid "Declined by the client."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:191
+msgid "Paid in full."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:192
+msgid "Removed from the list. The record is kept."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:193
+msgid "Not answered by its valid-until date."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:194
+msgid "Unpaid after its due date."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:195
+msgid "Part of the total has been paid."
+msgstr ""
+
+#: src/Domain/DocumentStatus.php:196
+msgid "Not issued. The client cannot open it."
+msgstr ""
+
+#: src/Domain/Event.php:130
+#: src/Support/Settings.php:398
+msgid "System"
+msgstr ""
+
+#: src/Domain/Event.php:135
+msgid "A deleted user"
+msgstr ""
+
+#: src/Domain/LineInput.php:128
+msgid "hr"
+msgstr ""
+
+#: src/Domain/LineInput.php:129
+msgid "hrs"
+msgstr ""
+
+#: src/Domain/Payment.php:83
+msgid "Card"
+msgstr ""
+
+#: src/Domain/Payment.php:84
+msgid "PayPal"
+msgstr ""
+
+#: src/Domain/Payment.php:85
+msgid "Cash"
+msgstr ""
+
+#: src/Domain/Payment.php:87
+msgid "Cheque"
+msgstr ""
+
+#: src/Domain/Payment.php:88
+msgid "Other"
+msgstr ""
+
+#: src/Domain/Payment.php:89
+msgid "Bank transfer"
+msgstr ""
+
+#: src/Domain/Recipient.php:77
+msgid "(unknown)"
+msgstr ""
+
+#: src/Domain/Template.php:36
+msgid "Original"
+msgstr ""
+
+#. translators: %s: the kind of document, as the business calls it.
+#: src/Front/Router.php:361
+#, php-format
+msgid "%s viewed for the first time."
+msgstr ""
+
+#. translators: 1: the kind of document, as the business calls it. 2: an IP address.
+#: src/Front/Router.php:366
+#, php-format
+msgid "%1$s viewed for the first time by %2$s."
+msgstr ""
+
+#: src/Front/Router.php:385
+msgid "Device"
+msgstr ""
+
+#. translators: 1: a platform, such as iPhone. 2: a browser. 3: phone, tablet or computer.
+#: src/Front/Router.php:388
+#, php-format
+msgid "%1$s — %2$s (%3$s)"
+msgstr ""
+
+#: src/Front/Router.php:391
+msgid "Agent"
+msgstr ""
+
+#: src/Front/Router.php:506
+#: src/Front/View/DocumentPage.php:424
+msgid "Too many attempts. Try again in a few minutes."
+msgstr ""
+
+#: src/Front/Router.php:524
+msgid "Sorry — this document could not be turned into a PDF just now. It is still readable on the page you came from."
+msgstr ""
+
+#: src/Front/Router.php:525
+msgid "PDF unavailable"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:212
+#: src/Front/View/DocumentPage.php:598
+msgid "You"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:376
+msgid "Password needed"
+msgstr ""
+
+#. translators: %s: what the document is called, lower case.
+#: src/Front/View/DocumentPage.php:389
+#, php-format
+msgid "This %s is password protected"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:398
+msgid "Enter the password you were sent to read it."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:425
+msgid "That password does not open this document. Check it and try again."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:629
+msgid "Anything the client should read alongside the prices"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:636
+msgid "What this is offered on — validity, payment, what is not included"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:706
+msgid "Attachments"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:756
+msgid "Choose or upload a file"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:758
+msgid "Hidden on the client's copy until a file is added"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:811
+msgid "Remove this file"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:936
+#: src/Front/View/DocumentPage.php:2581
+msgid "Decline"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:941
+#: src/Front/View/DocumentPage.php:2586
+msgid "Accept"
+msgstr ""
+
+#. translators: 1: person's name, 2: date
+#: src/Front/View/DocumentPage.php:1383
+#, php-format
+msgid "Accepted by %1$s on %2$s."
+msgstr ""
+
+#. translators: %s: date
+#: src/Front/View/DocumentPage.php:1385
+#, php-format
+msgid "Accepted on %s."
+msgstr ""
+
+#. translators: %s: date
+#: src/Front/View/DocumentPage.php:1392
+#, php-format
+msgid "Declined on %s."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1416
+msgid "Paid in full. Thank you."
+msgstr ""
+
+#. translators: %s: the amount still owed.
+#: src/Front/View/DocumentPage.php:1434
+#, php-format
+msgid "Payment overdue. %s still outstanding."
+msgstr ""
+
+#. translators: 1: a date, 2: the amount still owed.
+#: src/Front/View/DocumentPage.php:1455
+#, php-format
+msgid "Last payment received on %1$s. %2$s still outstanding."
+msgstr ""
+
+#. translators: %s: the amount still owed.
+#: src/Front/View/DocumentPage.php:1461
+#, php-format
+msgid "Part paid. %s still outstanding."
+msgstr ""
+
+#. translators: 1: what the business calls an estimate, lower case, 2: date
+#: src/Front/View/DocumentPage.php:1475
+#, php-format
+msgid "This %1$s can be accepted from %2$s."
+msgstr ""
+
+#. translators: %s: date
+#: src/Front/View/DocumentPage.php:1484
+#, php-format
+msgid "This expired on %s. Please ask us for a fresh one."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1495
+msgid "Archived — this is not visible to the client. Its link no longer opens."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1507
+msgid "Draft — this is not visible to the client. Its link does not open until it is issued."
+msgstr ""
+
+#. translators: 1: what the business calls the document, e.g. invoice, 2: its number.
+#: src/Front/View/DocumentPage.php:1568
+#, php-format
+msgid "View %1$s %2$s"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1603
+msgid "Accept this?"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1603
+msgid "Decline this?"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Front/View/DocumentPage.php:1612
+#, php-format
+msgid "The %s will be marked as accepted, with your name and today's date."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Front/View/DocumentPage.php:1614
+#, php-format
+msgid "The %s will be marked as declined."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1625
+msgid "This page had expired and your answer was not recorded. Press the button again."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Front/View/DocumentPage.php:1627
+#, php-format
+msgid "This %s was changed after you opened it, and your answer was not recorded. Read it again before answering."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1634
+msgid "Your name"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1660
+msgid "Reason for declining"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1661
+msgid "Optional"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1675
+msgid "Yes, accept it"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1675
+msgid "Yes, decline it"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1752
+#: src/Front/View/DocumentPage.php:3539
+msgid "To"
+msgstr ""
+
+#. translators: %s: what the document is called, such as Invoice.
+#: src/Front/View/DocumentPage.php:1778
+#: src/Front/View/DocumentPage.php:1789
+#, php-format
+msgid "%s number"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1809
+#: src/Front/View/DocumentPage.php:1811
+msgid "Your reference"
+msgstr ""
+
+#. translators: %s: what the document is called, such as Invoice.
+#: src/Front/View/DocumentPage.php:1830
+#, php-format
+msgid "%s total"
+msgstr ""
+
+#. translators: %s: a number of days.
+#: src/Front/View/DocumentPage.php:1941
+#, php-format
+msgid "%s day overdue"
+msgid_plural "%s days overdue"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Front/View/DocumentPage.php:1948
+msgid "today is the last day"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:1949
+msgid "due today"
+msgstr ""
+
+#. translators: %s: a number of days.
+#: src/Front/View/DocumentPage.php:1954
+#, php-format
+msgid "%s day left"
+msgid_plural "%s days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Front/View/DocumentPage.php:2126
+msgid "Tasks"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2126
+#: src/Front/View/DocumentPage.php:2127
+msgid "Qty"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2127
+msgid "Products"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2127
+#: src/Front/View/DocumentPage.php:2130
+msgid "Price"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2128
+msgid "Hours"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2130
+msgid "Expenses"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2364
+msgid "Use the default"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Front/View/DocumentPage.php:2450
+#, php-format
+msgid "Your %s is accepted"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2453
+msgid "Bringing up your invoice…"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Front/View/DocumentPage.php:2570
+#, php-format
+msgid "Accept this %s?"
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2574
+msgid "Nothing is charged on acceptance."
+msgstr ""
+
+#: src/Front/View/DocumentPage.php:2632
+msgid "View online:"
+msgstr ""
+
+#. translators: 1: the document number, 2: what the document is for.
+#: src/Front/View/DocumentPage.php:2960
+#, php-format
+msgctxt "document number and subject"
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: %s: percentage
+#: src/Front/View/DocumentPage.php:3038
+#, php-format
+msgid "%s%% discount"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#: src/Front/View/DocumentPage.php:3586
+#, php-format
+msgid "This %s is online, where you can accept it:"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lower case.
+#. translators: %s: what the document is called, such as "invoice".
+#: src/Front/View/DocumentPage.php:3588
+#: src/Front/View/DocumentPage.php:3594
+#, php-format
+msgid "This %s is online:"
+msgstr ""
+
+#. translators: %s: what the document is called, such as "invoice".
+#: src/Front/View/DocumentPage.php:3592
+#, php-format
+msgid "This %s is online, where you can pay it:"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:169
+msgid "Client name"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:183
+msgid "Contact first name"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:188
+msgid "Contact last name"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:218
+msgid "Town or city"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:223
+msgid "County or state"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:228
+#: src/Support/PostalAddress.php:121
+msgid "Postcode"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:275
+msgid "Due date"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:317
+msgid "Lines"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:322
+msgid "Item name"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:337
+msgid "Unit price"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:342
+msgid "Discount %"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:347
+msgid "Tax rate %"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:352
+msgid "Tax name"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:358
+msgid "Tax amount"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:363
+msgid "Line amount"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:377
+#: src/Import/Sources/Csv.php:319
+#: src/Import/Sources/JetpackCrm.php:613
+#: src/Import/Sources/SproutInvoices.php:462
+msgid "Shipping"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:390
+msgid "Amount paid"
+msgstr ""
+
+#: src/Import/Csv/Fields.php:405
+msgid "Invoice number"
+msgstr ""
+
+#: src/Import/Csv/Staged.php:71
+msgid "The file could not be read."
+msgstr ""
+
+#: src/Import/Csv/Staged.php:86
+msgid "The file could not be saved."
+msgstr ""
+
+#: src/Import/Csv/Staged.php:107
+msgid "The file has no rows under its headings."
+msgstr ""
+
+#. translators: %s: a document's status as a file named it.
+#: src/Import/Csv/Values.php:195
+#, php-format
+msgid "Its status in the file was \"%s\"."
+msgstr ""
+
+#: src/Import/Importer.php:170
+#: src/Import/Importer.php:484
+#: src/Import/Importer.php:646
+#: src/Import/Importer.php:870
+msgid "Could not be saved."
+msgstr ""
+
+#. translators: %s: the record's id in the system it was imported from.
+#: src/Import/Importer.php:458
+#, php-format
+msgid "Client %s"
+msgstr ""
+
+#: src/Import/Importer.php:551
+msgid "Its client was not found, so it was filed under \"Client not known\"."
+msgstr ""
+
+#. translators: %s: the system records were imported from, e.g. "Sprout Invoices".
+#: src/Import/Importer.php:566
+#, php-format
+msgid "Client not known (imported from %s)"
+msgstr ""
+
+#. translators: %s: the system it was imported from, e.g. "Sprout Invoices".
+#: src/Import/Importer.php:666
+#, php-format
+msgid "Imported from %s."
+msgstr ""
+
+#. translators: %s: a tax percentage, e.g. 20.
+#: src/Import/Importer.php:693
+#, php-format
+msgid "Tax %s%%"
+msgstr ""
+
+#. translators: 1: a document number, 2: the total worked out here, 3: the total the other system showed.
+#: src/Import/Importer.php:791
+#, php-format
+msgid "%1$s adds up to %2$s here; it was %3$s there."
+msgstr ""
+
+#: src/Import/Importer.php:820
+#: src/Import/Importer.php:840
+#: src/Import/Sources/Csv.php:533
+msgid "Its amount could not be read."
+msgstr ""
+
+#: src/Import/Importer.php:834
+msgid "The invoice it paid was not imported, so neither was it."
+msgstr ""
+
+#. translators: 1: a document number, 2: an amount of money, 3: the system it was imported from.
+#: src/Import/Importer.php:938
+#, php-format
+msgid "%1$s was marked paid in %3$s with %2$s of it not recorded as a payment. That amount has been added as a payment so it stays paid."
+msgstr ""
+
+#. translators: %s: the system it was imported from.
+#: src/Import/Importer.php:977
+#, php-format
+msgid "Marked as paid in %s. No payment was recorded there for this amount."
+msgstr ""
+
+#. translators: 1: a document number, 2: an amount of money, 3: the system it was imported from.
+#: src/Import/Importer.php:1050
+#, php-format
+msgid "%1$s has %2$s more recorded as paid in %3$s than it comes to. It has been imported as it was."
+msgstr ""
+
+#. translators: 1: a document number, 2: the system it was imported from, 3: an amount of money.
+#: src/Import/Importer.php:1066
+#, php-format
+msgid "%1$s was marked paid in %2$s and has no line items there. One line for %3$s has been added, so it comes to what was paid."
+msgstr ""
+
+#. translators: %s: the system it was imported from.
+#: src/Import/Importer.php:1086
+#, php-format
+msgid "Line items were not held in %s. This line brings the total to what was paid."
+msgstr ""
+
+#. translators: %s: the system it was imported from.
+#: src/Import/Importer.php:1099
+#, php-format
+msgid "It had no line items in %s. One line was added when it was imported, so it comes to what was paid."
+msgstr ""
+
+#: src/Import/Sources/Csv.php:74
+msgid "CSV files"
+msgstr ""
+
+#. translators: %d: a row's number in a file.
+#: src/Import/Sources/Csv.php:148
+#: src/Import/Sources/Csv.php:252
+#: src/Import/Sources/Csv.php:528
+#, php-format
+msgid "Row %d"
+msgstr ""
+
+#: src/Import/Sources/Csv.php:149
+msgid "It has no name."
+msgstr ""
+
+#: src/Import/Sources/Csv.php:253
+msgid "It has no number, and no document above it to belong to."
+msgstr ""
+
+#: src/Import/Sources/Csv.php:533
+msgid "It does not say which invoice it paid."
+msgstr ""
+
+#: src/Import/Sources/Csv.php:604
+msgid "The amount the imported file gave as paid."
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:302
+msgid "In the trash in GetPaid, so it was left there."
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:384
+#: src/Import/Sources/GetPaid.php:391
+msgid "Cancelled in GetPaid."
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:392
+msgid "Its payment failed in GetPaid."
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:393
+msgid "Paid and then refunded in GetPaid."
+msgstr ""
+
+#. translators: %s: a discount code.
+#: src/Import/Sources/GetPaid.php:479
+#, php-format
+msgid "Discount (%s)"
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:496
+msgid "Fee"
+msgstr ""
+
+#: src/Import/Sources/GetPaid.php:500
+msgid "Fees"
+msgstr ""
+
+#: src/Import/Sources/JetpackCrm.php:469
+msgid "Deleted in Jetpack CRM, so it was left there."
+msgstr ""
+
+#: src/Import/Sources/JetpackCrm.php:555
+msgid "Quote"
+msgstr ""
+
+#. translators: %s: a note somebody kept on a quote.
+#: src/Import/Sources/JetpackCrm.php:560
+#, php-format
+msgid "Its note in Jetpack CRM: %s"
+msgstr ""
+
+#. translators: %s: a transaction's status in Jetpack CRM, e.g. "Failed".
+#: src/Import/Sources/JetpackCrm.php:815
+#, php-format
+msgid "A transaction marked \"%s\" in Jetpack CRM was not counted as money received."
+msgstr ""
+
+#: src/Import/Sources/SlicedInvoices.php:280
+msgid "In the trash in Sliced Invoices, so it was left there."
+msgstr ""
+
+#: src/Import/Sources/SlicedInvoices.php:383
+msgid "Cancelled in Sliced Invoices."
+msgstr ""
+
+#: src/Import/Sources/SlicedInvoices.php:553
+msgid "A payment marked \"pending\" in Sliced Invoices was not counted as money received."
+msgstr ""
+
+#: src/Import/Sources/SproutInvoices.php:270
+msgid "In the trash in Sprout Invoices, so it was left there."
+msgstr ""
+
+#: src/Import/Sources/SproutInvoices.php:318
+msgid "It had been written off there."
+msgstr ""
+
+#: src/Import/Sources/SproutInvoices.php:320
+#: src/Import/Sources/SproutInvoices.php:372
+msgid "It was scheduled to be sent later there."
+msgstr ""
+
+#. translators: %s: a status as another system named it.
+#: src/Import/Sources/SproutInvoices.php:323
+#: src/Import/Sources/SproutInvoices.php:375
+#, php-format
+msgid "Its status there was \"%s\"."
+msgstr ""
+
+#: src/Import/Sources/SproutInvoices.php:370
+msgid "It was a request that had not been sent as an estimate there."
+msgstr ""
+
+#. translators: %s: a payment's status as another system named it.
+#: src/Import/Sources/SproutInvoices.php:531
+#, php-format
+msgid "A payment marked \"%s\" in Sprout Invoices was not counted as money received."
+msgstr ""
+
+#. translators: %s: the names of the database tables.
+#: src/Install/Installer.php:132
+#, php-format
+msgid "Polite Reminder could not create its database tables: %s."
+msgstr ""
+
+#. translators: %s: the name of a notification.
+#: src/Mail/Notifier.php:179
+#, php-format
+msgid "Issued without sending %s."
+msgstr ""
+
+#. translators: 1: the name of a notification. 2: a list of email addresses.
+#: src/Mail/Notifier.php:242
+#, php-format
+msgid "%1$s sent automatically to %2$s."
+msgstr ""
+
+#. translators: 1: the name of a notification. 2: a list of email addresses.
+#: src/Mail/Notifier.php:259
+#, php-format
+msgid "%1$s could not be sent to %2$s."
+msgstr ""
+
+#. translators: %s: what the business calls an invoice, lower case.
+#: src/Mail/Notifier.php:453
+#, php-format
+msgid "Draft %s, to check and send"
+msgstr ""
+
+#. translators: 1: what the business calls an invoice. 2: its number.
+#: src/Mail/Notifier.php:456
+#, php-format
+msgid "%1$s %2$s, sent to the client"
+msgstr ""
+
+#. translators: 1: what the business calls an invoice. 2: its number.
+#: src/Mail/Notifier.php:459
+#, php-format
+msgid "%1$s %2$s, issued"
+msgstr ""
+
+#: src/Mail/Notifier.php:463
+msgid "Nothing"
+msgstr ""
+
+#: src/Mail/SentLog.php:49
+msgid "Test message"
+msgstr ""
+
+#: src/Mail/SentLog.php:109
+msgid "The mail system did not say why."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Mail/Templates.php:62
+#, php-format
+msgid ""
+"<h3>Your %1$s is ready</h3>\n"
+"<p>Dear [contact_name],</p>\n"
+"<p>[business_name] has prepared %1$s [document_number] for you.</p>\n"
+"<p><strong>[document_subject]</strong></p>\n"
+"<p>[note]</p>\n"
+"<table>\n"
+"<tr><th>[document_type]</th><td>[document_number]</td></tr>\n"
+"<tr><th>Valid until</th><td>[document_valid]</td></tr>\n"
+"<tr><th>Total</th><td>[document_total]</td></tr>\n"
+"</table>\n"
+"<p><a href=\"[document_url]\" class=\"button\">View your %1$s</a></p>\n"
+"<p>You can accept or decline it online. If you have any questions, reply to this email.</p>"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Mail/Templates.php:70
+#, php-format
+msgid ""
+"Dear [contact_name],\n"
+"\n"
+"Your %1$s [document_number] from [business_name] is ready to view.\n"
+"\n"
+"[document_subject]\n"
+"\n"
+"[note]\n"
+"\n"
+"View it here: [document_url]\n"
+"\n"
+"It is valid until [document_valid]. The total is [document_total].\n"
+"\n"
+"You can accept or decline it on that page. If you have any questions, reply to this email."
+msgstr ""
+
+#: src/Mail/Templates.php:83
+msgid ""
+"<h3>Your [document_noun] is ready</h3>\n"
+"<p>Dear [contact_name],</p>\n"
+"<p>[document_type] [document_number] from [business_name] is ready to view.</p>\n"
+"<p><strong>[document_subject]</strong></p>\n"
+"<p>[note]</p>\n"
+"<table>\n"
+"<tr><th>[document_type]</th><td>[document_number]</td></tr>\n"
+"<tr><th>Due</th><td>[document_due]</td></tr>\n"
+"<tr><th>Total</th><td>[document_total]</td></tr>\n"
+"</table>\n"
+"<p><a href=\"[document_url]\" class=\"button\">View your [document_noun]</a></p>\n"
+"<p>If you have any questions, reply to this email.</p>"
+msgstr ""
+
+#: src/Mail/Templates.php:87
+msgid ""
+"Dear [contact_name],\n"
+"\n"
+"[document_type] [document_number] from [business_name] is ready to view.\n"
+"\n"
+"[document_subject]\n"
+"\n"
+"[note]\n"
+"\n"
+"View it here: [document_url]\n"
+"\n"
+"The total is [document_total] and payment is due by [document_due].\n"
+"\n"
+"If you have any questions, reply to this email."
+msgstr ""
+
+#: src/Mail/Templates.php:93
+msgid "[document_type] [document_number] from [business_name] — payment due"
+msgstr ""
+
+#: src/Mail/Templates.php:94
+msgid ""
+"<h3>[document_type] [document_number] is due</h3>\n"
+"<p>Dear [contact_name],</p>\n"
+"<p>This is a reminder that [document_noun] [document_number] from [business_name] [due_status].</p>\n"
+"<p>[note]</p>\n"
+"<table>\n"
+"<tr><th>[document_type]</th><td>[document_number]</td></tr>\n"
+"<tr><th>Due</th><td>[document_due]</td></tr>\n"
+"<tr><th>Outstanding</th><td>[amount_due]</td></tr>\n"
+"</table>\n"
+"<p><a href=\"[document_url]\" class=\"button\">View and pay [document_noun]</a></p>\n"
+"<p>If payment has been sent already, please ignore this message. If you have any questions, reply to this email.</p>"
+msgstr ""
+
+#: src/Mail/Templates.php:98
+msgid ""
+"Dear [contact_name],\n"
+"\n"
+"This is a reminder that [document_noun] [document_number] from [business_name] [due_status].\n"
+"\n"
+"[amount_due] is outstanding.\n"
+"\n"
+"[note]\n"
+"\n"
+"View and pay it here: [document_url]\n"
+"\n"
+"If payment has been sent already, please ignore this message. If you have any questions, reply to this email."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Mail/Templates.php:106
+#, php-format
+msgid "%s [document_number] accepted"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Mail/Templates.php:111
+#, php-format
+msgid ""
+"<h3>Your %1$s has been accepted</h3>\n"
+"<p>[client_name] accepted %1$s [document_number].</p>\n"
+"<table>\n"
+"<tr><th>Client</th><td>[client_name]</td></tr>\n"
+"<tr><th>Accepted by</th><td>[contact_name]</td></tr>\n"
+"<tr><th>[document_type]</th><td>[document_number]</td></tr>\n"
+"<tr><th>Value</th><td>[document_total]</td></tr>\n"
+"<tr><th>Raised</th><td>[raised]</td></tr>\n"
+"</table>\n"
+"<p><a href=\"[edit_url]\" class=\"button\">Open in the editor</a></p>"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, lowercase.
+#: src/Mail/Templates.php:119
+#, php-format
+msgid ""
+"[client_name] accepted the %1$s [document_number].\n"
+"\n"
+"Accepted by: [contact_name]\n"
+"Value: [document_total]\n"
+"Raised: [raised]\n"
+"\n"
+"Open it in the editor: [edit_url]"
+msgstr ""
+
+#: src/Mail/Tokens.php:47
+msgid "Estimate or Invoice, whichever this is."
+msgstr ""
+
+#: src/Mail/Tokens.php:48
+msgid "The same, as it reads in a sentence: estimate or invoice."
+msgstr ""
+
+#: src/Mail/Tokens.php:49
+msgid "The document number, such as INV-0042."
+msgstr ""
+
+#: src/Mail/Tokens.php:50
+msgid "What the document is for."
+msgstr ""
+
+#: src/Mail/Tokens.php:51
+msgid "The address the client reads it at."
+msgstr ""
+
+#: src/Mail/Tokens.php:52
+msgid "The document in the editor, for notifications to you."
+msgstr ""
+
+#: src/Mail/Tokens.php:53
+msgid "The total, formatted with its currency."
+msgstr ""
+
+#: src/Mail/Tokens.php:54
+msgid "The due date of an invoice."
+msgstr ""
+
+#: src/Mail/Tokens.php:55
+msgid "\"is due on\", \"is due today\" or \"was due on\" and the due date of an invoice."
+msgstr ""
+
+#: src/Mail/Tokens.php:56
+msgid "The date an estimate is valid until."
+msgstr ""
+
+#: src/Mail/Tokens.php:57
+msgid "The date the document was issued."
+msgstr ""
+
+#: src/Mail/Tokens.php:58
+msgid "What is still outstanding on an invoice."
+msgstr ""
+
+#: src/Mail/Tokens.php:59
+msgid "What has been paid against it so far."
+msgstr ""
+
+#: src/Mail/Tokens.php:60
+msgid "The amount of the latest payment."
+msgstr ""
+
+#: src/Mail/Tokens.php:61
+msgid "The date that payment was made."
+msgstr ""
+
+#: src/Mail/Tokens.php:62
+msgid "How it was paid, such as Card or Bank transfer."
+msgstr ""
+
+#: src/Mail/Tokens.php:63
+msgid "The client this document is for."
+msgstr ""
+
+#: src/Mail/Tokens.php:64
+msgid "The person being written to, where one is named."
+msgstr ""
+
+#: src/Mail/Tokens.php:66
+msgid "Your business email address."
+msgstr ""
+
+#: src/Mail/Tokens.php:67
+msgid "Your business telephone number."
+msgstr ""
+
+#: src/Mail/Tokens.php:68
+msgid "What accepting an estimate raised, and whether it was sent."
+msgstr ""
+
+#: src/Mail/Tokens.php:69
+msgid "The note typed on the Send panel, if there was one."
+msgstr ""
+
+#: src/Mail/Tokens.php:70
+msgid "Today's date."
+msgstr ""
+
+#: src/Mail/Tokens.php:232
+msgid "is due"
+msgstr ""
+
+#: src/Mail/Tokens.php:238
+msgid "is due today"
+msgstr ""
+
+#. translators: %s: the due date.
+#: src/Mail/Tokens.php:243
+#, php-format
+msgid "was due on %s"
+msgstr ""
+
+#. translators: %s: the due date.
+#: src/Mail/Tokens.php:245
+#, php-format
+msgid "is due on %s"
+msgstr ""
+
+#: src/Repository/ClientRepository.php:240
+msgid "the same email address"
+msgstr ""
+
+#: src/Repository/ClientRepository.php:244
+msgid "the same tax number"
+msgstr ""
+
+#: src/Repository/ClientRepository.php:248
+msgid "effectively the same name"
+msgstr ""
+
+#. translators: %s: the number the document was given.
+#: src/Repository/DocumentRepository.php:396
+#, php-format
+msgid "Issued as %s."
+msgstr ""
+
+#. translators: %s: the name the client gave.
+#: src/Repository/DocumentRepository.php:642
+msgid "The client accepted it."
+msgstr ""
+
+#. translators: %s: the name the client gave.
+#: src/Repository/DocumentRepository.php:644
+#, php-format
+msgid "Accepted by %s."
+msgstr ""
+
+#. translators: %s: the name the client gave.
+#: src/Repository/DocumentRepository.php:648
+#, php-format
+msgid "Declined by %s."
+msgstr ""
+
+#. translators: %s: what the client wrote when declining.
+#: src/Repository/DocumentRepository.php:652
+#, php-format
+msgid "Their reason: %s"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:841
+msgid "Accepted, but the invoice could not be raised automatically. Create one manually."
+msgstr ""
+
+#. translators: %s: a document number.
+#: src/Repository/DocumentRepository.php:901
+#, php-format
+msgid "Invoice raised and issued: %s."
+msgstr ""
+
+#. translators: %s: the estimate this came from.
+#: src/Repository/DocumentRepository.php:918
+#, php-format
+msgid "Raised from %s when it was accepted."
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:1258
+msgid "Could not find an unused number for this document. Check the numbering settings."
+msgstr ""
+
+#. translators: 1: a number. 2: a document type, already pluralised.
+#: src/Repository/DocumentRepository.php:2030
+#, php-format
+msgctxt "document count"
+msgid "%1$d %2$s"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2488
+msgid "Not yet due"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2489
+msgid "1 to 30 days overdue"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2490
+msgid "31 to 60 days overdue"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2491
+msgid "Over 60 days overdue"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2936
+msgid "Within 7 days"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2937
+msgid "Within 14 days"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2938
+msgid "Within 30 days"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2939
+msgid "Within 60 days"
+msgstr ""
+
+#: src/Repository/DocumentRepository.php:2940
+msgid "More than 60 days"
+msgstr ""
+
+#. translators: 1: what the tax is called, such as VAT. 2: the rate, as a percentage.
+#: src/Repository/TaxRateRepository.php:141
+#, php-format
+msgctxt "a named tax rate on the line editor"
+msgid "%1$s %2$s%%"
+msgstr ""
+
+#: src/Repository/TaxRateRepository.php:148
+msgid "VAT 20%"
+msgstr ""
+
+#: src/Repository/TaxRateRepository.php:149
+msgid "VAT 5%"
+msgstr ""
+
+#: src/Support/DateRange.php:43
+msgid "Last month"
+msgstr ""
+
+#: src/Support/DateRange.php:44
+msgid "Last 3 months"
+msgstr ""
+
+#: src/Support/DateRange.php:45
+msgid "Last 6 months"
+msgstr ""
+
+#: src/Support/DateRange.php:46
+msgid "Last year"
+msgstr ""
+
+#: src/Support/DateRange.php:47
+msgid "Last 3 years"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Support/Notifications.php:30
+#, php-format
+msgid "%s Available"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Support/Notifications.php:31
+#, php-format
+msgid "%s Accepted"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate.
+#: src/Support/Notifications.php:32
+msgid "Invoice Available"
+msgstr ""
+
+#: src/Support/Notifications.php:33
+msgid "Payment Reminder"
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, with "a" or "an".
+#. translators: %s: what the business calls an invoice, with "a" or "an".
+#: src/Support/Notifications.php:73
+#: src/Support/Notifications.php:77
+#, php-format
+msgid "Sent to the client when %s is issued as Pending."
+msgstr ""
+
+#. translators: %s: what the business calls an estimate, with "a" or "an".
+#: src/Support/Notifications.php:75
+#, php-format
+msgid "Sent to you when a client accepts %s online."
+msgstr ""
+
+#: src/Support/PostalAddress.php:106
+msgid "State"
+msgstr ""
+
+#: src/Support/PostalAddress.php:107
+msgid "Province"
+msgstr ""
+
+#: src/Support/PostalAddress.php:108
+msgid "County"
+msgstr ""
+
+#: src/Support/PostalAddress.php:109
+msgid "Region"
+msgstr ""
+
+#: src/Support/PostalAddress.php:120
+msgid "ZIP code"
+msgstr ""
+
+#: src/Support/PostalAddress.php:122
+msgid "Postal code"
+msgstr ""
+
+#: src/Support/Region.php:142
+msgid "Labor"
+msgstr ""
+
+#: src/Support/Region.php:142
+msgid "Labour"
+msgstr ""
+
+#: src/Support/Region.php:154
+msgid "Sales tax"
+msgstr ""
+
+#: src/Support/Region.php:158
+msgid "GST"
+msgstr ""
+
+#: src/Support/Region.php:162
+msgid "VAT"
+msgstr ""
+
+#: src/Support/Settings.php:259
+msgid "Accept button"
+msgstr ""
+
+#: src/Support/Settings.php:260
+msgid "PDF button"
+msgstr ""
+
+#: src/Support/Settings.php:261
+msgid "Page background"
+msgstr ""
+
+#: src/Support/Settings.php:274
+msgid "Accepted or paid"
+msgstr ""
+
+#: src/Support/Settings.php:275
+msgid "Declined or overdue"
+msgstr ""
+
+#: src/Support/Settings.php:333
+msgid "Heading"
+msgstr ""
+
+#: src/Support/Settings.php:335
+msgid "Section headings"
+msgstr ""
+
+#: src/Support/Settings.php:336
+msgid "Addresses"
+msgstr ""
+
+#: src/Support/Settings.php:337
+msgid "Line items"
+msgstr ""
+
+#: src/Support/Settings.php:338
+msgid "Amounts"
+msgstr ""
+
+#: src/Support/Settings.php:342
+msgid "Footer"
+msgstr ""
+
+#: src/Support/Visitor.php:200
+msgid "Unknown browser"
+msgstr ""
+
+#: src/Support/Visitor.php:221
+msgid "Unknown device"
+msgstr ""
+
+#: src/Support/Visitor.php:233
+msgid "tablet"
+msgstr ""
+
+#: src/Support/Visitor.php:237
+msgid "phone"
+msgstr ""
+
+#: src/Support/Visitor.php:240
+msgid "computer"
+msgstr ""
+
+#: src/Support/Words.php:79
+msgid "Estimates"
+msgstr ""
+
+#: src/Support/Words.php:106
+msgid "an"
+msgstr ""
+
+#: src/Support/Words.php:106
+msgid "a"
+msgstr ""

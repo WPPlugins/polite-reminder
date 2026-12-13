@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Paid">
+  <title>Paid</title>
+<path d="M36 40 L40 20 L53 33 Z" fill="#2F4A7D"/>
+  <path d="M84 40 L80 20 L67 33 Z" fill="#2F4A7D"/>
+  <circle cx="60" cy="52" r="30" fill="#2F4A7D"/>
+  <path d="M41 50 Q49 41 57 50" fill="none" stroke="#F6EBD8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M63 50 Q71 41 79 50" fill="none" stroke="#F6EBD8" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M60 55 L55 61.5 L65 61.5 Z" fill="#E8A33D"/>
+  <rect x="20" y="66" width="80" height="42" rx="6" fill="#F6EBD8"/>
+  <path d="M20 70l40 26 40-26v-1a5 5 0 0 0-5-5H25a5 5 0 0 0-5 5z" fill="#EADCC2"/>
+  <path d="M20 70l40 26 40-26" fill="none" stroke="#D9C4A2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 62c-6 2-8 8-6 12l14-4z" fill="#25406E"/>
+  <path d="M94 62c6 2 8 8 6 12l-14-4z" fill="#25406E"/>
+  <circle cx="93" cy="101" r="11.5" fill="#8CC0A3" stroke="#fff" stroke-width="2.5"/>
+  <path d="M88 101 l3.5 3.5 L99 97" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

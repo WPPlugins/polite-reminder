@@ -1,0 +1,1862 @@
+/*
+ * The client-facing document.
+ *
+ * Deliberately not themed. This is a piece of paper: it gets printed,
+ * forwarded, and opened next to three other suppliers' quotes, and it should
+ * look the same every time.
+ *
+ * The first pass was all one value — a white sheet on a nearly white page, grey
+ * labels the same weight as grey values, totals floating unattached. Everything
+ * below is about tone: the page sits back so the sheet reads as paper, the
+ * chrome is dark so it reads as something else entirely, and each band of the
+ * document sits on its own tint so the eye can find the edges of things.
+ */
+
+:root {
+	--doc-ink: #131822;
+	--doc-body: #3f4756;
+	--doc-muted: #616a7a; /* 4.5:1 on the tint, not 4.49 — the labels sit on it */
+	--doc-faint: #98a1b0;
+
+	--doc-band: #e8ecf1; /* the darker of the two: totals, and the column heads */
+	--doc-line: #dfe3ea;
+	--doc-line-soft: #ecf0f5;
+	--doc-rule: #c9d0da;
+	--doc-field-edge: #858e9d; /* 3.3:1 on the sheet: a field's edge has to be seen (D44) */
+
+	--doc-sheet: #fff;
+	--doc-tint: #f5f7fa;
+	--doc-tint-warm: #f7f8fa;
+	--doc-page: #dfe3e9;
+
+	--doc-accent: #2f4a7d;
+	--doc-accent-ink: #2f4a7d; /* the accent, guaranteed readable as text */
+	--doc-accent-lift: #3c5d99;
+	--doc-accent-soft: #eaeff8;
+	--doc-accent-edge: #c3d0e6;
+
+	/*
+	 * The buttons follow the accent unless a colour of their own is chosen,
+	 * which the palette then sets over these.
+	 */
+	--doc-button: var(--doc-accent);
+	--doc-button-lift: var(--doc-accent-lift);
+	--doc-on-button: var(--doc-on-accent, #fff);
+
+	/*
+	 * The three states worth colouring, in the pale end.
+	 *
+	 * These are the -soft tones a shade stronger, and they are their own tokens
+	 * because they are doing a different job: -soft is a background behind
+	 * words, where near-white is right, and these are a five-pixel band with
+	 * nothing on it, where near-white is nothing at all. On a white sheet the
+	 * soft ones read as more sheet.
+	 *
+	 * They match the chips the editing screen writes a status in, so the same
+	 * document shows the same colour whichever side of it you are looking from.
+	 */
+	--doc-open-line: #dce9f6;
+	--doc-yes-line: #d7ead9;
+	--doc-no-line: #f7dddd;
+	--doc-warn-line: #f7e7d3;
+	--doc-filed-line: #e8dff5;
+
+	--doc-yes: #1c6b46;
+	--doc-yes-soft: #e8f4ee;
+	--doc-no: #97303a;
+	--doc-no-soft: #fbeef0;
+	/* The edge of something about to be removed. Was a literal, twice. */
+	--doc-no-edge: #eec6c6;
+	--doc-warn: #7d5a1c;
+	--doc-warn-soft: #fbf3e3;
+
+	/* Withdrawn. The purple an archived document is marked with everywhere. */
+	--doc-filed: #55348a;
+	--doc-filed-soft: #f4f0fa;
+
+	--doc-radius: 10px;
+	--doc-radius-sm: 7px;
+
+	/*
+	 * The space between one block of the document and the next.
+	 *
+	 * One number, because there were five — 32 under the heading, 40 under the
+	 * addresses, 26 above the totals and 42 below them, 30 between the prose
+	 * sections and 34 before the decision. Each was chosen on its own and
+	 * looked right on its own; read down the page they are a rhythm that keeps
+	 * changing its mind, and the eye notices that long before it could tell
+	 * you a gap is twelve pixels wider than the one above it.
+	 */
+	--doc-block: 30px;
+
+	/*
+	 * The strip left of the table where a line's note bubble hangs. Wide
+	 * enough that the bubble sits in the middle of it with air on both sides,
+	 * rather than pressed against the line it belongs to.
+	 *
+	 * Not --doc-gutter, which is the page's own side margin and is set again
+	 * further down — naming it that once cost an afternoon, because the later
+	 * declaration won and the bubbles were quietly clipped by the difference.
+	 */
+	--doc-note-gutter: 46px;
+
+	/* The bubble's own box, which the strip is measured against. */
+	--doc-note-size: 26px;
+
+	/*
+	 * How far left of the table a line's thread reaches, so that the
+	 * branch joining it to its line can be drawn under the bubble that opens
+	 * it rather than somewhere to the right of it. The whole strip, so the
+	 * messages themselves start on the table's own edge, squared up with the
+	 * lines above them.
+	 */
+	--doc-note-hang: var(--doc-note-gutter);
+
+	/*
+	 * How far right of the line's own edge the thread starts. The thread
+	 * is subordinate to the line and reads as subordinate when it is stepped
+	 * in from it; flush, it is just more of the same block.
+	 */
+	--doc-note-indent: 28px;
+
+	/*
+	 * And where in all that the branch is drawn: on the bubble's centre, which
+	 * is the indent plus half the strip, plus one to put the 2px line's middle
+	 * on it rather than its left edge. Written against the other two so that
+	 * moving either keeps the branch under the bubble — the last time this was
+	 * a number of its own it stayed put while the bubble moved, and pointed at
+	 * nothing for a week.
+	 */
+	--doc-note-branch: calc( var(--doc-note-indent) + var(--doc-note-gutter) / 2 + 1px );
+
+	/*
+	 * How far the turn reaches across — to six pixels short of the message —
+	 * is deliberately not a variable of its own. A custom property holding a
+	 * var() is substituted where it is declared, not where it is used, so one
+	 * declared here would freeze at this branch and keep its 46px on a phone,
+	 * where the branch is 10 and the turn should be 4. It would have run
+	 * straight across under the first line of every message.
+	 */
+
+	/*
+	 * The page gutter, and the distance the sticky bar has to bleed back out
+	 * to reach the edge. One number, because as two they disagreed: the bar
+	 * kept bleeding 20px after the gutter narrowed to 12 on a phone, and the
+	 * whole document slid sideways by the 8px difference.
+	 */
+	--doc-gutter: 20px;
+}
+
+/*
+ * The client's page is this plugin's own document, start to finish, so this is
+ * that page's rule. In wp-admin the editor loads this sheet with the rule kept
+ * to the screen's content (Admin\Styles::enqueue()).
+ */
+* { box-sizing: border-box; }
+
+.pr-page {
+	margin: 0;
+	padding: 0 var(--doc-gutter) 72px;
+	background: var(--doc-page);
+	background-image: radial-gradient( ellipse at 50% 0%, var(--doc-page-glow, #eaedf2) 0%, var(--doc-page) 62% );
+	background-attachment: fixed;
+	color: var(--doc-body);
+	font-family: var(--doc-font, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+	/*
+	 * 13 on a 1.4 line, which is what the editing screen has always drawn the
+	 * document at — it inherits WordPress's admin type and nobody noticed,
+	 * and it turned out to read better than the 15 on 1.55 the client's copy
+	 * had. So the client's copy takes the editor's, rather than the editor
+	 * being corrected up to the client's.
+	 *
+	 * The printed size is unaffected: @media print sets 11pt regardless.
+	 */
+	font-size: 13px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* --- Chrome ---------------------------------------------------------------
+ *
+ * Dark, so it reads as the frame around the document rather than part of it.
+ * Not an arbitrary dark, though: it carries a fifth of the brand colour, so a
+ * customer's chrome belongs to their document instead of being a default
+ * near-black above their letterhead. Enough black in the mix that any hue
+ * lands somewhere sensible.
+ */
+
+.pr-bar {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	margin: 0 calc( var(--doc-gutter) * -1 ) 30px;
+	padding: 0 var(--doc-gutter);
+	background: var(--doc-chrome, #141922);
+	box-shadow: 0 1px 0 rgba( 0, 0, 0, 0.3 );
+}
+
+.pr-bar-in {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	max-width: 880px;
+	margin: 0 auto;
+	padding: 13px 0;
+}
+
+/* Left: where you can go. Right: what you can do. */
+.pr-bar-nav { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+
+.pr-bar-title {
+	font-weight: 600;
+	font-size: 14px;
+	letter-spacing: 0.01em;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* The word is context; the number is the thing being referred to. */
+.pr-bar-kind { font-weight: 400; color: rgba( 255, 255, 255, 0.68 ); }
+
+.pr-bar-total {
+	font-size: 15px;
+	font-weight: 700;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.pr-bar-total::before {
+	content: "";
+	display: inline-block;
+	width: 4px;
+	height: 4px;
+	margin: 0 10px 3px 0;
+	border-radius: 50%;
+	background: rgba( 255, 255, 255, 0.4 );
+}
+
+/* A link back to the client's own dashboard sits here. */
+.pr-bar-nav a:not(.pr-btn) {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: rgba( 255, 255, 255, 0.72 );
+	font-size: 14px;
+	text-decoration: none;
+}
+
+.pr-bar-nav a:not(.pr-btn):hover { color: #fff; }
+
+.pr-bar-acts { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* A hairline between the tool and the two decisions. */
+.pr-bar-split {
+	width: 1px;
+	height: 22px;
+	margin: 0 4px;
+	background: rgba( 255, 255, 255, 0.22 );
+}
+
+.pr-chip {
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.pr-chip-yes { background: rgba( 126, 217, 168, 0.16 ); color: #8fe0b4; }
+.pr-chip-no { background: rgba( 240, 150, 158, 0.16 ); color: #f3a2aa; }
+.pr-chip-warn { background: rgba( 240, 200, 130, 0.16 ); color: #f0c98a; }
+
+/* --- Buttons ------------------------------------------------------------- */
+
+.pr-btn {
+	display: inline-block;
+	padding: 10px 18px;
+	border: 1px solid transparent;
+	border-radius: var(--doc-radius-sm);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+
+/*
+ * Three kinds of thing, still three weights — but the difference between them
+ * is no longer whether they have an edge.
+ *
+ * PDF had none at all, which made it the one control on the bar you could not
+ * see the boundary of. It has the same outline as Decline now, one step
+ * fainter, and stays a tool by the other means it always had: an icon, lighter
+ * text, less weight, no fill. Accept is still the only filled one, which is
+ * what says which of these ends a sale.
+ */
+.pr-btn-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 14px;
+	background: transparent;
+	border-color: var(--doc-tool-edge, rgba( 255, 255, 255, 0.35 ));
+	color: var(--doc-tool, rgba( 255, 255, 255, 0.82 ));
+	font-weight: 500;
+}
+
+.pr-btn-tool:hover {
+	background: var(--doc-tool-soft, rgba( 255, 255, 255, 0.12 ));
+	border-color: var(--doc-tool, rgba( 255, 255, 255, 0.6 ));
+	color: var(--doc-tool, #fff);
+}
+.pr-btn-icon { flex: 0 0 auto; }
+
+/*
+ * The lifted accent, not the accent itself: on a ground made largely of the
+ * accent, the accent is nearly camouflage. The lift is what separates it.
+ */
+/*
+ * The same blue as the total band, and nothing on top of it.
+ *
+ * It had a lighter rim and a drop shadow, added so the button's edge would
+ * clear 3:1 against a bar made partly of the same blue. The fill was identical
+ * and it still did not read as the same colour, because a 1px light edge and a
+ * shadow at this size change the whole button — which is the thing being
+ * looked at, not the value in the stylesheet. The edge guideline lost: it is
+ * one button, beside another button, with a word in it.
+ */
+/*
+ * A light edge, because the fill cannot do the work here.
+ *
+ * The brand colour on this bar is 1.73:1 — the button's shape all but
+ * disappears into it, though the word in it reads at 8.76. The fill has to
+ * stay the brand colour, so the edge is what separates the button from the
+ * bar: white at 0.55, which comes out around 8:1 against the ground behind it.
+ *
+ * Only on the bar. The same button in the confirmation panel sits on pale
+ * blue, where the fill separates on its own and a white rim would be drawing
+ * a line round nothing.
+ */
+.pr-btn-yes {
+	padding-inline: 22px;
+	background: var(--doc-button);
+	border-color: var(--doc-button);
+	color: var(--doc-on-button);
+}
+
+.pr-btn-yes:hover { background: var(--doc-button-lift); border-color: var(--doc-button-lift); }
+
+/* The light rim is the bar's alone; on paper it drew a line round nothing (D43). */
+.pr-bar .pr-btn-yes { border-color: rgba( 255, 255, 255, 0.55 ); }
+.pr-bar .pr-btn-yes:hover { border-color: rgba( 255, 255, 255, 0.85 ); }
+
+/*
+ * A border at 0.32 white came out 2.85:1 on this bar — under the 3 a control
+ * needs, and it read as a hint of a button rather than one. 0.45 clears it.
+ */
+.pr-btn-no {
+	background: transparent;
+	border-color: rgba( 255, 255, 255, 0.45 );
+	color: #fff;
+}
+
+.pr-btn-no:hover { background: rgba( 255, 255, 255, 0.12 ); border-color: rgba( 255, 255, 255, 0.75 ); color: #fff; }
+
+/* The accent on paper; the light blue only on the dark bar, where the accent would vanish (D44). */
+.pr-btn:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 2px; }
+.pr-bar .pr-btn:focus-visible { outline-color: #7ea3e0; }
+
+/* The confirmation panel is pale, not the dark bar, so its buttons are paper buttons. */
+.pr-confirm .pr-btn-yes { background: var(--doc-button); border-color: var(--doc-button); }
+.pr-confirm .pr-btn-yes:hover { background: var(--doc-button-lift); border-color: var(--doc-button-lift); }
+.pr-confirm .pr-btn-no, .pr-close .pr-btn-no { background: var(--doc-sheet); border-color: var(--doc-line); color: var(--doc-no); }
+.pr-confirm .pr-btn-no:hover, .pr-close .pr-btn-no:hover { background: var(--doc-sheet); border-color: var(--doc-no); color: var(--doc-no); }
+
+/* --- The sheet ------------------------------------------------------------
+ *
+ * Two shadows, not one: a tight dark one for the edge that makes it sit on the
+ * page, and a wide soft one for the lift. A single mid shadow reads as a box.
+ * The bar across the top is the letterhead edge — it is where the accent gets
+ * to be loud, so it does not have to be loud anywhere else.
+ */
+
+.pr-sheet {
+	position: relative;
+	max-width: 880px;
+	margin: 0 auto;
+	padding: 52px 56px 40px;
+	background: var(--doc-sheet);
+	border-radius: var(--doc-radius);
+	box-shadow:
+		0 0 0 1px rgba( 19, 24, 34, 0.06 ),
+		0 1px 2px rgba( 19, 24, 34, 0.06 ),
+		0 14px 38px -12px rgba( 19, 24, 34, 0.22 );
+}
+
+.pr-sheet::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 5px;
+	border-radius: var(--doc-radius) var(--doc-radius) 0 0;
+	background: linear-gradient( 90deg, var(--doc-accent) 0%, var(--doc-accent-lift) 100% );
+}
+
+/*
+ * And it carries the state — the same rule as the editing screen, in the same
+ * four colours, so the same document is the same colour whichever side of it
+ * you are looking from.
+ *
+ * Including the open one. The brand accent was here before and it is a strong
+ * navy, which beside three pale bands is not one of four states but one loud
+ * state and three quiet ones; a document waiting on an answer is not the one
+ * that should shout. The customer's colour is still on the document — it is in
+ * the headings, the totals band and every accent below this line.
+ */
+.pr-sheet-open::before { background: var(--doc-open-line); }
+.pr-sheet-yes::before { background: var(--doc-yes-line); }
+.pr-sheet-no::before { background: var(--doc-no-line); }
+.pr-sheet-warn::before { background: var(--doc-warn-line); }
+.pr-sheet-filed::before { background: var(--doc-filed-line); }
+
+.pr-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+	padding-bottom: 28px;
+	margin-bottom: var(--doc-block);
+	border-bottom: 1px solid var(--doc-line);
+	/* The logo is first in the markup; reversed, the title leads and the logo sits at the right. */
+	flex-direction: row-reverse;
+}
+
+.pr-head-text { min-width: 0; }
+
+.pr-title {
+	margin: 0;
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--doc-ink);
+	letter-spacing: -0.02em;
+}
+
+.pr-subject { margin: 8px 0 0; font-size: 16px; color: var(--doc-muted); }
+
+/*
+ * The letterhead. Both limits are given because a logo is any shape: a wide
+ * wordmark is held by the width, a squarer mark by the height, and either one
+ * given only one limit grows until it fights the title across from it.
+ */
+.pr-logo {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: 46%;
+	text-align: right;
+}
+
+/*
+ * Width, not max-width: the container is sized by its content, so a percentage
+ * or a max on the image resolves against the image's own width and it can
+ * never grow. The number comes from the file's own size and the height limit
+ * together — see DocumentPage::logo_cap().
+ */
+.pr-logo img {
+	display: block;
+	width: var(--pr-logo-cap, 340px);
+	max-width: 100%;
+	height: auto;
+	margin-left: auto;
+}
+
+.pr-logo-text { font-size: 17px; font-weight: 700; color: var(--doc-ink); letter-spacing: -0.01em; }
+
+/* --- A label that means "this is a label" -------------------------------- */
+
+.pr-facts dt,
+.pr-party-label,
+.pr-items .pr-section-head th,
+.pr-prose h2,
+.pr-pay h2 {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+/* --- Above the sheet -----------------------------------------------------
+ *
+ * On the client's page, what they are told and asked comes out of the
+ * document: how it stands and the accept or decline question sit between
+ * the bar and the sheet, each its own box on the page.
+ * The owner's call — the sheet is what was sent, and none of these is.
+ *
+ * The wrapper draws nothing of its own. No padding, border or background,
+ * so a page whose only content here is folded away collapses it to
+ * nothing, and the sheet sits exactly where it would with no wrapper at
+ * all. Every rule is scoped to it: this stylesheet is inlined into the
+ * editing screen too, where the state box is still on the sheet and has to
+ * stay as it is.
+ */
+
+.pr-desk { max-width: 880px; margin: 0 auto 16px; scroll-margin-top: 104px; }
+
+/*
+ * Closer together than blocks on the sheet, because they are one group — and
+ * the sheet is spaced from the last of them by the same 16 they are spaced
+ * from each other, the last one's margin folding into the wrapper's.
+ */
+.pr-desk > .pr-state,
+.pr-desk > .pr-confirm {
+	margin: 0 0 16px;
+	/*
+	 * Room for the bar that is going to be sitting over it.
+	 *
+	 * The foot's Accept and Decline jump to #pr-confirm. A fragment scrolls
+	 * the target to the very top
+	 * of the window — underneath a sticky bar, so the heading was hidden and
+	 * the panel looked like it had opened halfway down itself.
+	 *
+	 * The bar is 67px measured rather than guessed, 88 where it wraps to two
+	 * rows on a phone; the first number written here was 56. Signed in, the
+	 * admin bar pushes it down and this has to clear both, which is the pair
+	 * of rules beside the ones that move the bar itself.
+	 */
+	scroll-margin-top: 104px;
+}
+
+/* --- State and confirmation --------------------------------------------- */
+
+.pr-state {
+	margin: 0 0 30px;
+	padding: 13px 18px;
+	border-radius: var(--doc-radius-sm);
+	border: 1px solid;
+	border-left-width: 4px;
+	font-weight: 600;
+}
+
+/* The invoice raised from an accepted estimate, in the banner's own colour. */
+.pr-state a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.pr-state-yes { background: var(--doc-yes-soft); border-color: var(--doc-yes-edge, #bfdfcd); border-left-color: var(--doc-yes); color: var(--doc-yes); }
+.pr-state-no { background: var(--doc-no-soft); border-color: var(--doc-no-edge, #eec8cd); border-left-color: var(--doc-no); color: var(--doc-no); }
+.pr-state-warn { background: var(--doc-warn-soft); border-color: var(--doc-warn-edge, #e8d5a8); border-left-color: var(--doc-warn); color: var(--doc-warn); }
+
+/*
+ * Something has been received and something is still owed. The warn tone
+ * rather than the yes one: it is good news with a balance attached, and
+ * painting it green alongside "still outstanding" is the page contradicting
+ * its own sentence.
+ */
+.pr-state-part { background: var(--doc-warn-soft); border-color: var(--doc-warn-edge, #e8d5a8); border-left-color: var(--doc-warn); color: var(--doc-warn); }
+
+/*
+ * A draft says so in grey. It is one of two banners nobody outside ever sees —
+ * neither a draft nor an archived document opens for a client — so it is a
+ * note to the person writing rather than news for the person reading, and it
+ * is coloured like one.
+ */
+.pr-state-draft { background: var(--doc-tint); border-color: var(--doc-line); border-left-color: var(--doc-faint); color: var(--doc-muted); }
+
+/* Archived, in the purple it is marked with on the other side of the screen. */
+/*
+ * The moment between pressing Accept and the invoice arriving.
+ *
+ * A full sheet over the page rather than a spinner in a corner, because what
+ * is being covered is a document about to be replaced by a different one, and
+ * watching the old page sit there while nothing visibly happens is what made
+ * this feel broken. Built by script, so a browser running none never sees it
+ * and simply submits.
+ *
+ * This panel is also the only place the change is explained. The invoice it
+ * leads to carries no notice of its own — it is an invoice, and its address is
+ * one somebody can keep and come back to.
+ */
+.pr-going {
+	position: fixed;
+	inset: 0;
+	z-index: 200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	text-align: center;
+	background: var(--doc-page);
+	animation: pr-veil 220ms ease-out both;
+}
+
+body.pr-going-on { overflow: hidden; }
+
+.pr-going-tick {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	margin: 0 auto 18px;
+	border-radius: 50%;
+	background: var(--doc-yes-soft);
+	color: var(--doc-yes);
+	font-size: 28px;
+	font-weight: 700;
+	animation: pr-tick 420ms cubic-bezier( 0.2, 1.3, 0.4, 1 ) 120ms both;
+}
+
+.pr-going-said { margin: 0; font-size: 20px; font-weight: 700; color: var(--doc-ink); }
+.pr-going-next { margin: 6px 0 0; color: var(--doc-muted); }
+
+/*
+ * A bar that finishes rather than a spinner that does not.
+ *
+ * The wait here is deliberate, so the useful thing to show is how much of it
+ * is left: a spinner says "something is happening" for as long as anybody
+ * cares to watch and can never say "nearly there". Its duration is written by
+ * the script from the same number that sets the wait, so the two cannot drift.
+ */
+.pr-going-bar {
+	display: block;
+	width: 168px;
+	height: 3px;
+	margin: 22px auto 0;
+	border-radius: 999px;
+	background: var(--doc-line);
+	overflow: hidden;
+}
+
+.pr-going-bar i {
+	display: block;
+	height: 100%;
+	width: 100%;
+	border-radius: inherit;
+	background: var(--doc-yes);
+	transform-origin: left center;
+	animation: pr-going-fill linear both;
+}
+
+@keyframes pr-veil {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes pr-tick {
+	from { opacity: 0; transform: scale( 0.6 ); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes pr-going-fill {
+	from { transform: scaleX( 0 ); }
+	to { transform: scaleX( 1 ); }
+}
+
+/*
+ * Reduced motion keeps the panel and the bar and loses the flourishes. The
+ * wait is the point and the bar is what makes it legible; only the fade and
+ * the tick's bounce are decoration.
+ */
+@media ( prefers-reduced-motion: reduce ) {
+	.pr-going, .pr-going-tick { animation: none; }
+}
+
+.pr-state-filed { background: var(--doc-filed-soft); border-color: #d5c7ea; border-left-color: var(--doc-filed); color: var(--doc-filed); }
+
+/*
+ * The question, in the same box as every answer.
+ *
+ * This panel used to be built its own way — a bordered card, no left edge —
+ * while every other coloured box (accepted, declined, paid, overdue, part
+ * paid, archived) was a tinted strip with a four-pixel edge carrying its
+ * colour. So the one thing a client is asked looked like a form dropped onto
+ * the page, and the things they are told looked like something else. One
+ * box, one language: the tint says which kind of thing it is, the edge
+ * carries the colour, and nothing here is shaped differently from its own
+ * reply, which takes its place above the sheet once it has been answered.
+ *
+ * Roomier than the one-line strips because it holds a heading, a question, a
+ * field and two buttons. Same border, same radius, same idea.
+ */
+.pr-confirm {
+	padding: 20px 22px;
+	border: 1px solid var(--doc-accent-edge);
+	border-left-width: 4px;
+	border-left-color: var(--doc-accent);
+	border-radius: var(--doc-radius-sm);
+	background: var(--doc-accent-soft);
+}
+
+.pr-confirm-no { background: var(--doc-no-soft); border-color: #eec8cd; border-left-color: var(--doc-no); }
+/*
+ * Set in the box's own colour, as every state box sets its message in its
+ * own. The note under it stays body grey — one coloured line per box, or the
+ * tint stops meaning anything.
+ */
+.pr-confirm-title { margin: 0 0 4px; font-size: 18px; color: var(--doc-accent-ink); letter-spacing: -0.01em; }
+.pr-confirm-no .pr-confirm-title { color: var(--doc-no); }
+
+/* The way on, and the way back out, on one line. */
+.pr-confirm-acts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+/*
+ * Cancel is a link and not a button, which is the whole of what it says: one
+ * of these two things commits you to something and the other is how you leave
+ * without doing it, and they should not look like a pair of equals.
+ */
+.pr-confirm-off {
+	color: var(--doc-muted);
+	font-size: 14px;
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+}
+
+.pr-confirm-off:hover,
+.pr-confirm-off:focus { color: var(--doc-ink); border-bottom-color: var(--doc-faint); }
+
+.pr-confirm-note { margin: 0 0 18px; color: var(--doc-body); }
+
+/* An answer refused because the page had been open too long. */
+.pr-stale { margin: -6px 0 18px; color: var(--doc-no); font-weight: 600; }
+
+.pr-field { display: block; margin: 0 0 16px; max-width: 420px; }
+
+/*
+ * A field that is a paragraph rather than an answer. 420px is right for a
+ * name and wrong for the box somebody explains themselves in, which is the
+ * one place on this page a client is being asked to write.
+ */
+.pr-field-wide { max-width: none; }
+
+.pr-field span {
+	display: block;
+	margin-bottom: 5px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+.pr-field input { height: 42px; }
+
+.pr-field input,
+.pr-field textarea {
+	display: block;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--doc-field-edge);
+	border-radius: var(--doc-radius-sm);
+	background: var(--doc-sheet);
+	font: inherit;
+	font-size: 15px;
+	color: var(--doc-ink);
+}
+
+.pr-field input:focus,
+.pr-field textarea:focus { outline: 2px solid var(--doc-accent-lift); outline-offset: 0; border-color: transparent; }
+
+/* --- Facts, headline figure and the two parties -------------------------- */
+
+/* The facts get the wider share, which is what the editor gave them. */
+.pr-summary {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+	gap: 0 32px;
+	align-items: start;
+	margin-bottom: var(--doc-block);
+}
+
+.pr-facts-card {
+	border: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm);
+	background: var(--doc-tint);
+	overflow: hidden;
+}
+
+.pr-facts {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 9px 0;
+	margin: 0;
+	padding: 14px;
+}
+
+.pr-facts > div { display: contents; }
+
+.pr-facts dd { padding-left: 14px; }
+
+/*
+ * A rule between the labels and their values. Without it the two columns are
+ * held apart by whitespace alone, and the eye has to work out where one ends.
+ * On the dt so it stops at the last row rather than running into the total.
+ */
+.pr-facts dt {
+	text-align: right;
+	padding: 3px 14px 3px 0;
+	border-right: 1px solid var(--doc-rule);
+}
+
+/*
+ * Left-aligned, against the rule.
+ *
+ * Right-aligned they shared a right edge and nothing else: the left fell
+ * wherever each string happened to end, which put 95px between the start of
+ * "EST-0503" and the start of "September 26, 2026" — a ragged edge running
+ * down the side the eye is already following, because the divider is there.
+ * The editing screen hid it, since a field has a left edge whether or not its
+ * contents do, which is the whole of why that card looked tidier.
+ *
+ * The total underneath stays right: it is a figure, and figures align right.
+ */
+.pr-facts dd { margin: 0; color: var(--doc-ink); font-weight: 500; text-align: left; }
+
+/*
+ * The label centred against its value, on both the read page and the editing
+ * one. The grid stretches every cell to the row height; left to itself the
+ * text sits at the top of that height, so a small uppercase label rode above
+ * the larger value beside it — the more so on the editing screen, where the
+ * value is a taller input, but visibly on the read page too.
+ *
+ * Each box still stretches, which is what keeps the divider rule full height;
+ * only its content is centred. The value is a column so a row that carries a
+ * note under it centres the pair as one block, keeping the label between the
+ * two rather than pinned to the top.
+ */
+.pr-facts dt {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+}
+
+.pr-facts dd,
+.pr-facts dd.pr-fact-edit {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+}
+
+.pr-fact-note {
+	display: block;
+	margin-top: 1px;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--doc-muted);
+}
+
+/*
+ * The figure the whole page is about, on the end of the facts it belongs to.
+ *
+ * A band, but not a coloured one — it keeps its place as the last row of the
+ * card and lets the figure carry the weight in ink. Centred, not
+ * baseline-aligned: on a baseline the small uppercase label and the figure
+ * share a foot, which leaves the label sitting well below the middle of the
+ * band it is in.
+ */
+.pr-headline {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 14px 18px;
+	background: var(--doc-band);
+	border-top: 1px solid var(--doc-line);
+	color: var(--doc-ink);
+}
+
+.pr-headline span {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+.pr-headline strong { font-size: 22px; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+.pr-parties { display: grid; gap: 20px; padding-top: 2px; }
+.pr-party { display: flex; gap: 14px; }
+.pr-party-label { flex: 0 0 40px; padding-top: 4px; }
+
+.pr-party-body {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-left: 16px;
+	border-left: 2px solid var(--doc-rule);
+}
+
+.pr-party-body strong { display: block; color: var(--doc-ink); font-size: 16px; }
+.pr-party-body span, .pr-party-line { display: block; color: var(--doc-body); }
+
+/* --- Lines --------------------------------------------------------------- */
+
+/*
+ * With room to the left of the table, because that is where a line's note
+ * bubble now hangs.
+ *
+ * The wrap scrolls sideways on a narrow screen, and a scroll box clips
+ * whatever sits outside it — so the bubbles went invisible the moment they
+ * left the table. The padding brings them back inside the box; the equal
+ * negative margin takes that width off the layout again, so the table still
+ * starts where the Notes and Terms bars do.
+ */
+.pr-items-wrap {
+	overflow-x: auto;
+	padding-left: var(--doc-note-gutter);
+	margin-left: calc( -1 * var(--doc-note-gutter) );
+}
+
+/*
+ * And the same on the right while editing, where the cross that removes a
+ * line hangs. The client's copy has nothing out there, so it keeps nothing
+ * open for it.
+ */
+.pr-sheet-edit .pr-items-wrap {
+	padding-right: var(--doc-note-gutter);
+	margin-right: calc( -1 * var(--doc-note-gutter) );
+}
+
+/*
+ * Separated rows, not a ruled table. Each line is its own thing — it has a
+ * description, a discount of its own, and room for a thread under it — so it gets its own
+ * edge and a gap either side rather than sharing a hairline with the line
+ * above. border-spacing is what puts real space between table rows;
+ * border-collapse cannot.
+ */
+.pr-items {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+/*
+ * The space between one line and the next, so a line and its own thread
+ * can stay welded together.
+ *
+ * Specific enough to beat `.pr-items tbody td`, which is a class and two
+ * elements and otherwise wins — leaving the spacer wearing the row tint and
+ * the side borders, which is to say leaving it looking like another row.
+ */
+.pr-items tbody tr.pr-line-gap td {
+	height: 10px;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+/* Between two sections more room than between two lines, and none above the first. */
+.pr-items tbody tr.pr-section-gap td { height: 22px; }
+.pr-items > tbody.pr-section-head:first-child tr.pr-section-gap { display: none; }
+
+.pr-items .pr-section-head th {
+	padding: 9px 0;
+	background: var(--doc-band);
+	border-top: 1px solid var(--doc-line);
+	border-bottom: 1px solid var(--doc-line);
+	text-align: left;
+}
+
+.pr-items .pr-section-head th:first-child { padding-left: 16px; border-radius: var(--doc-radius-sm) 0 0 var(--doc-radius-sm); border-left: 1px solid var(--doc-line); }
+.pr-items .pr-section-head th:last-child { padding-right: 16px; border-radius: 0 var(--doc-radius-sm) var(--doc-radius-sm) 0; border-right: 1px solid var(--doc-line); }
+
+.pr-items td {
+	padding: 16px 0;
+	border-top: 1px solid var(--doc-line);
+	border-bottom: 1px solid var(--doc-line);
+	vertical-align: top;
+	color: var(--doc-body);
+	background: var(--doc-sheet);
+}
+
+.pr-items td:first-child {
+	padding-left: 16px;
+	border-left: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm) 0 0 var(--doc-radius-sm);
+}
+
+.pr-items td:last-child {
+	padding-right: 16px;
+	border-right: 1px solid var(--doc-line);
+	border-radius: 0 var(--doc-radius-sm) var(--doc-radius-sm) 0;
+}
+
+/*
+ * Every line the same. Alternating them was a way of telling one row from the
+ * next, which the gap and the border already do — and once a line can carry a
+ * note it stops working anyway, because a note doubles its line's row count
+ * and turns the stripe into pairs.
+ */
+.pr-items tbody td { background: var(--doc-tint); }
+.pr-items tbody td.pr-c-note { background: none; }
+
+/* --- A note on a line ----------------------------------------------------
+ *
+ * The bubble an add-on draws lives in its own narrow column at the left of
+ * the row, and the note opens as a row of its own underneath — so opening one pushes the page
+ * down rather than reflowing the figures beside it.
+ */
+
+/*
+ * Outside the line, not in the corner of it.
+ *
+ * The bubble is not part of what was quoted — it is a way to ask about it —
+ * and sitting inside the tinted block it read as the first thing on the line.
+ * Its column keeps none of the line's paint, border or rounding, so the block
+ * begins at the description and the bubble stands off to the left of it,
+ * level with the middle of whatever it is about.
+ *
+ * Specific enough to beat `.pr-items tbody td`, which paints every cell, and
+ * `.pr-items td:first-child`, which pads and rounds every leading one.
+ */
+.pr-items td.pr-c-note {
+	position: relative;
+	width: 0;
+	padding: 0;
+	background: none;
+	border: 0;
+	border-radius: 0;
+}
+
+/* Which makes the description the leading cell, so it takes that edge. */
+.pr-items td.pr-c-desc {
+	border-left: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm) 0 0 var(--doc-radius-sm);
+	padding-left: 16px;
+}
+
+/*
+ * The description's heading spans the empty leading column too, so it takes
+ * the inset the Notes and Terms bars take rather than starting where its own
+ * column does.
+ */
+.pr-items .pr-section-head th.pr-c-desc { padding-left: 16px; }
+
+/*
+ * The line keeps its own box, all four edges. The thread is a separate
+ * box below it, indented, with the sheet showing through the gutter between
+ * them — the elbow is what says they belong together, not a shared border.
+ */
+.pr-items .pr-section-head th { border-radius: 0; }
+.pr-items .pr-section-head th:first-child { border-radius: var(--doc-radius-sm) 0 0 var(--doc-radius-sm); }
+.pr-items .pr-section-head th:last-child { border-radius: 0 var(--doc-radius-sm) var(--doc-radius-sm) 0; }
+
+.pr-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset( 50% );
+	white-space: nowrap;
+}
+
+.pr-c-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pr-items th.pr-c-num { text-align: right; }
+/*
+ * The heading takes the same left padding as the cells under it. It never
+ * mattered while every figure column was right-aligned — right edges line up
+ * whatever the left does — but a centred column centres inside its own box,
+ * and the head's box was 22px wider than the cells'.
+ */
+.pr-items td.pr-c-num { padding-left: 22px; color: var(--doc-ink); }
+.pr-items .pr-section-head th.pr-c-num { padding-left: 22px; }
+/*
+ * The amount, which is the last cell on a line — but not the thread,
+ * which is the last and only cell on its own row and was being set in
+ * semi-bold along with it. Every message on every document has been a weight
+ * heavier than the line it was written about.
+ */
+.pr-items td:last-child:not(.pr-note) { font-weight: 600; }
+
+/* A count sits under the middle of its heading, not against the far edge. */
+.pr-items th.pr-c-qty,
+.pr-items td.pr-c-qty,
+.pr-items th.pr-c-unit,
+.pr-items td.pr-c-unit { text-align: center; }
+.pr-c-desc { width: 100%; }
+
+/* The description is rich text, so it carries its own blocks. */
+.pr-c-desc > :first-child { margin-top: 0; }
+.pr-c-desc > :last-child { margin-bottom: 0; }
+.pr-c-desc p { margin: 0 0 10px; }
+.pr-c-desc strong { color: var(--doc-ink); }
+.pr-c-desc ul, .pr-c-desc ol { margin: 0 0 10px; padding-left: 22px; }
+.pr-c-desc li { margin: 0; }
+.pr-c-desc img { max-width: 100%; height: auto; border-radius: 4px; }
+
+/*
+ * A line's discount: a row of its own inside the line's box, joined to the
+ * line above it — no rule between them, the box's corners on the outside of
+ * the pair. Muted, not accent: in the accent it read as a link somebody
+ * should click. The amount is the line's minus figure, set lighter than the
+ * line's own.
+ */
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-has-discount > td:not( .pr-c-note ) {
+	border-bottom: 0;
+	padding-bottom: 8px;
+}
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-has-discount > td.pr-c-desc { border-bottom-left-radius: 0; }
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-has-discount > td:last-child { border-bottom-right-radius: 0; }
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-discount-row > td:not( .pr-c-note ) {
+	border-top: 0;
+	padding-top: 0;
+	/* The line's own 16px less the slack a smaller line of text leaves, so the words sit as far from the bottom edge as the line's do from the top. */
+	padding-bottom: 14px;
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--doc-muted);
+}
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-discount-row > td.pr-c-desc { border-top-left-radius: 0; }
+.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-discount-row > td:last-child { border-top-right-radius: 0; }
+
+/* --- Totals ---------------------------------------------------------------
+ *
+ * A block with an edge, not figures adrift in the margin. It lines up with the
+ * amount column above it, which is the column somebody is checking it against.
+ */
+
+.pr-sums { display: flex; justify-content: flex-end; margin: var(--doc-block) 0; }
+
+.pr-sums table {
+	border-collapse: collapse;
+	min-width: 300px;
+	border: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm);
+	overflow: hidden;
+	background: var(--doc-tint);
+}
+
+.pr-sums th {
+	padding: 8px 24px 8px 16px;
+	font-weight: 400;
+	color: var(--doc-muted);
+	text-align: left;
+	white-space: nowrap;
+}
+
+.pr-sums td { padding: 8px 16px 8px 0; text-align: right; color: var(--doc-ink); font-variant-numeric: tabular-nums; }
+
+/* The same band as the total in the header — one treatment for both totals. */
+.pr-sum-total th,
+.pr-sum-total td {
+	padding-top: 14px;
+	padding-bottom: 15px;
+	background: var(--doc-band);
+	border-top: 1px solid var(--doc-line);
+	color: var(--doc-ink);
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.pr-sum-total th { letter-spacing: 0.01em; }
+
+/*
+ * Money already received. Left in the colour every other line here is: the
+ * sums are a column of figures adding up to one answer, and colouring a row
+ * partway down asks the eye to stop at it. The minus sign is what says which
+ * way it moves, and that is enough.
+ */
+
+/* --- Prose sections ------------------------------------------------------ */
+
+.pr-prose { margin-bottom: var(--doc-block); }
+
+/*
+ * The same bar the lines are headed with: one band, one border, one radius.
+ * A section heading and a column heading are doing the same job — saying what
+ * the block under them is — and they were saying it two different ways.
+ */
+.pr-prose h2, .pr-pay h2 {
+	/*
+	 * 10px under it, which is what the line table puts between its own bar and
+	 * the first line — the gap row that separates every line from the next.
+	 */
+	margin: 0 0 10px;
+	padding: 9px 16px;
+	background: var(--doc-band);
+	border: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm);
+}
+
+.pr-prose p, .pr-pay p { margin: 0 0 10px; }
+.pr-prose ul, .pr-prose ol, .pr-pay ul, .pr-pay ol { margin: 0 0 10px; padding-left: 22px; }
+.pr-prose a, .pr-pay a { color: var(--doc-accent-ink, var(--doc-accent)); }
+/*
+ * Not the heading, which is only ever last because the prose under it can be a
+ * bare run of text rather than a paragraph — so this rule, meant to stop the
+ * final paragraph adding space at the foot of a section, was taking the gap
+ * out from under the bar instead and leaving the words against it.
+ */
+.pr-prose > :last-child:not( h2 ) { margin-bottom: 0; }
+
+/* --- The files that came with it ---------------------------------------- */
+
+/*
+ * Headed like the prose sections either side of it, because it is one more
+ * thing to read before deciding — not a widget bolted on the end.
+ */
+.pr-files-doc { margin-bottom: var(--doc-block); }
+
+.pr-files-doc h2 {
+	margin: 0 0 10px;
+	padding: 9px 16px;
+	background: var(--doc-band);
+	border: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+/*
+ * display:none when it is hidden, which needs saying.
+ *
+ * The attribute is how the script empties the list, and the browser's own
+ * [hidden] rule is a lone attribute selector — it loses to any class that sets
+ * a display, and this one sets grid. So an emptied list stayed in the flow at
+ * no height and spent its bottom margin anyway, and everything under it sat
+ * twelve pixels too low for a reason nothing on the screen could explain.
+ */
+.pr-doc-files[hidden] { display: none; }
+
+.pr-doc-files {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	/*
+	 * A column of full-width rows rather than a grid of cards. A filename is
+	 * as long as it is, and the thing being scanned is the list of names — one
+	 * under another is how a list of names is read.
+	 */
+	display: grid;
+	gap: 8px;
+}
+
+.pr-doc-file a {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 11px 14px;
+	border: 1px solid var(--doc-line);
+	border-radius: var(--doc-radius-sm);
+	background: var(--doc-tint);
+	color: var(--doc-ink);
+	text-decoration: none;
+	transition: border-color 0.12s, background-color 0.12s;
+}
+
+.pr-doc-file a:hover,
+.pr-doc-file a:focus-visible {
+	background: var(--doc-accent-soft);
+	border-color: var(--doc-accent-edge);
+}
+
+.pr-doc-file a:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 1px; }
+
+/*
+ * The extension in a chip, at a fixed width, so the names line up down the
+ * list however long or short the kinds are.
+ */
+.pr-doc-file-kind {
+	flex: 0 0 auto;
+	min-width: 44px;
+	padding: 4px 7px;
+	border-radius: 5px;
+	background: var(--doc-sheet);
+	border: 1px solid var(--doc-line);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-align: center;
+	color: var(--doc-muted);
+}
+
+.pr-doc-file-what {
+	flex: 1 1 auto;
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	min-width: 0;
+}
+
+.pr-doc-file-name {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.pr-doc-file-size { color: var(--doc-muted); font-size: 12px; }
+
+.pr-doc-file-go { flex: 0 0 auto; display: flex; color: var(--doc-faint); }
+.pr-doc-file a:hover .pr-doc-file-go { color: var(--doc-accent); }
+
+/* --- The same list, while it is being edited ----------------------------- */
+
+/*
+ * The row keeps its whole shape and grows a cross, the way a line does. The
+ * link is still a link — checking what you attached is the reason to be
+ * looking at this list at all — so the cross sits beside it rather than over
+ * it, in the row's own box.
+ */
+/*
+ * The cross hangs outside the row, in the strip kept clear on that side —
+ * the same place a line item's does, and the mirror of the note bubble on
+ * the left.
+ *
+ * It used to sit inside the section, which meant the file's own box stopped
+ * short to make room for it while the line items beside it ran the full
+ * width. Two boxes an inch apart with different right edges, and two crosses
+ * that did the same job at two different distances from the margin.
+ */
+.pr-files-edit .pr-doc-file { position: relative; }
+
+/*
+ * Shown when the pointer is on the row, like a line item's.
+ *
+ * It was on show always, on the grounds that a list of one or two files is
+ * not a column of delete buttons the way a fifteen-line quotation is. True,
+ * and beside a line's cross that fades in it read as the odd one out — and
+ * two controls doing the same job in the same column should behave the same
+ * way. Consistency wins: the rule about list length was a reason to allow the
+ * difference, not a reason to want it.
+ */
+.pr-doc-file-drop {
+	opacity: 0;
+	position: absolute;
+	left: 100%;
+	top: 50%;
+	transform: translateY( -50% );
+	margin-left: 10px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--doc-note-size);
+	height: var(--doc-note-size);
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	background: none;
+	color: var(--doc-faint);
+	font-size: 17px;
+	line-height: 1;
+	cursor: pointer;
+	transition: opacity 0.12s ease, background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+
+/*
+ * Opacity rather than display, so it stays in the tab order, and on focus as
+ * well as on hover — a control you can reach and cannot see is worse than one
+ * you cannot reach.
+ */
+.pr-doc-file:hover .pr-doc-file-drop,
+.pr-doc-file:focus-within .pr-doc-file-drop,
+.pr-doc-file-drop:focus-visible { opacity: 1; }
+
+.pr-doc-file-drop:hover { background: var(--doc-no-soft); border-color: var(--doc-no-edge); color: var(--doc-no); }
+.pr-doc-file-drop:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 1px; }
+
+/*
+ * And the row itself goes red under the cross, so what is about to go is the
+ * thing you are looking at rather than something you work out from where the
+ * pointer is — the same as a line item.
+ *
+ * All of it, chip included. The chip carries its own ground, and a row going
+ * red around a white badge reads as a rendering fault rather than a warning.
+ */
+.pr-doc-file:has( .pr-doc-file-drop:hover ) > a,
+.pr-doc-file:has( .pr-doc-file-drop:focus-visible ) > a {
+	background: var(--doc-no-soft);
+	border-color: var(--doc-no-edge);
+}
+
+.pr-doc-file:has( .pr-doc-file-drop:hover ) .pr-doc-file-kind,
+.pr-doc-file:has( .pr-doc-file-drop:focus-visible ) .pr-doc-file-kind {
+	background: var(--doc-sheet);
+	border-color: var(--doc-no-edge);
+	color: var(--doc-no);
+}
+
+.pr-doc-file:has( .pr-doc-file-drop:hover ) .pr-doc-file-name,
+.pr-doc-file:has( .pr-doc-file-drop:hover ) .pr-doc-file-size,
+.pr-doc-file:has( .pr-doc-file-drop:hover ) .pr-doc-file-go,
+.pr-doc-file:has( .pr-doc-file-drop:focus-visible ) .pr-doc-file-name,
+.pr-doc-file:has( .pr-doc-file-drop:focus-visible ) .pr-doc-file-size,
+.pr-doc-file:has( .pr-doc-file-drop:focus-visible ) .pr-doc-file-go { color: var(--doc-no); }
+
+/*
+ * The button and the note beside it, on one line, level with each other —
+ * the note is about the button, not a paragraph under it.
+ */
+.pr-files-doc-add {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin: 0;
+}
+
+.pr-files-hint { color: var(--doc-faint); font-size: 12.5px; }
+
+/*
+ * The same button as "Add a line" under the table, because it is the same
+ * gesture in the same document: one more of something, added where the last
+ * one is.
+ */
+.pr-file-add {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 8px 14px;
+	border: 1px dashed var(--doc-rule);
+	border-radius: var(--doc-radius-sm);
+	background: none;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--doc-accent-ink, var(--doc-accent));
+	cursor: pointer;
+	transition: background-color 0.12s, border-color 0.12s;
+}
+
+.pr-file-add:hover { background: var(--doc-accent-soft); border-color: var(--doc-accent-edge); }
+.pr-file-add:focus-visible { outline: 2px solid var(--doc-accent); outline-offset: 1px; }
+.pr-file-add-mark { font-size: 15px; line-height: 1; }
+
+/*
+ * Set like the notes and the terms, because it is the same kind of thing: a
+ * block of the business's own words at the foot of the document. It used to
+ * sit in a tinted box with an accent edge down its left, which put a frame
+ * inside a frame — the heading already wears the band every section heading
+ * wears — and made the quietest block on the page the loudest.
+ */
+.pr-pay { margin-bottom: var(--doc-block); }
+
+.pr-pay > :last-child:not( h2 ) { margin-bottom: 0; }
+
+/* Account numbers get read out and typed in. */
+.pr-pay strong, .pr-pay td { color: var(--doc-ink); }
+
+/* --- The decision, where the reading ends -------------------------------- */
+
+.pr-close {
+	margin: 0 0 var(--doc-block);
+	padding: 24px 26px;
+	border: 1px solid var(--doc-accent-edge);
+	border-radius: var(--doc-radius-sm);
+	background: var(--doc-accent-soft);
+	text-align: center;
+}
+
+.pr-close-ask {
+	margin: 0 0 4px;
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--doc-ink);
+	letter-spacing: -0.01em;
+}
+
+.pr-close-note { margin: 0 0 18px; color: var(--doc-body); }
+.pr-close-acts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+.pr-btn-accept {
+	padding-inline: 22px;
+	background: var(--doc-button);
+	border-color: var(--doc-button);
+	color: var(--doc-on-button);
+}
+
+.pr-btn-accept:hover { background: var(--doc-button-lift); border-color: var(--doc-button-lift); }
+
+/* --- Footer -------------------------------------------------------------- */
+
+.pr-foot {
+	margin: 0 -56px -40px;
+	padding: 20px 56px 26px;
+	border-top: 1px solid var(--doc-line);
+	border-radius: 0 0 var(--doc-radius) var(--doc-radius);
+	background: var(--doc-tint);
+	font-size: 13px;
+	color: var(--doc-muted);
+}
+
+.pr-foot p { margin: 0 0 4px; }
+.pr-foot-contact { display: flex; flex-wrap: wrap; gap: 18px; margin: 0; }
+.pr-foot a { color: var(--doc-muted); text-decoration-color: var(--doc-faint); }
+.pr-foot a:hover { color: var(--doc-accent-ink, var(--doc-accent)); }
+
+/* Only worth saying on paper, where there is nothing to click. */
+.pr-foot-url { display: none; }
+
+/* --- Narrow screens ------------------------------------------------------ */
+
+@media (max-width: 760px) {
+	.pr-page { --doc-gutter: 12px; padding-bottom: 40px; }
+
+	/*
+	 * The bubble comes back inside the table on a phone.
+	 *
+	 * It hangs in the sheet's left margin on a screen wide enough to have one;
+	 * a phone leaves about twenty pixels there, which is less than the bubble,
+	 * so out in the margin means out over the page behind the sheet. Better a
+	 * column again and the line starting a bubble's width in — there is no
+	 * room on a phone for the nicety either way.
+	 */
+	.pr-items-wrap { padding-left: 0; margin-left: 0; }
+	.pr-items td.pr-c-note { width: auto; padding: 0 8px 0 0; }
+
+	/*
+	 * And with the bubble back in the table, the thread has nothing to reach
+	 * out to. The branch goes back to a short one just left of the messages.
+	 */
+	.pr-page { --doc-note-hang: 0px; --doc-note-indent: 0px; --doc-note-branch: 10px; }
+	/* Two rows on a phone, so keep them tight — it is sticky, and every pixel
+	   of it is a pixel of the document you cannot see. */
+	.pr-bar-in { flex-wrap: wrap; gap: 8px; padding: 9px 0; }
+	.pr-bar-nav { gap: 9px; }
+	.pr-bar-total::before { margin-right: 8px; }
+	.pr-btn-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	/* As tall as Accept beside them: 15px text at 1.25 plus its padding and border. */
+	.pr-btn-tool { padding: 8px 10px; min-height: calc(1.25em + 22px); justify-content: center; }
+
+	.pr-sheet { padding: 32px 22px 26px; }
+
+	/*
+	 * The gap belongs to the grid, not to one of its children. As a margin on
+	 * .pr-parties it sat above whichever block came first, so when the two
+	 * columns swapped sides the space went to the top of the section and the
+	 * facts card ended up against the address above it.
+	 */
+	.pr-summary { grid-template-columns: 1fr; gap: 28px 0; }
+
+	/* Small enough to fit a phone without the table needing to scroll. */
+	.pr-items { font-size: 13.5px; }
+	.pr-items td { padding: 12px 0; }
+	.pr-head { flex-direction: column; align-items: flex-start; gap: 20px; }
+	.pr-logo { max-width: 70%; text-align: left; }
+	.pr-logo img { max-height: 80px; margin-left: 0; }
+	.pr-items td.pr-c-num { padding-left: 9px; }
+	.pr-items .pr-section-head th.pr-c-num { padding-left: 9px; }
+	.pr-items .pr-section-head th:first-child, .pr-items td:first-child { padding-left: 8px; }
+	.pr-items .pr-section-head th:last-child, .pr-items td:last-child { padding-right: 8px; }
+	.pr-sums table { min-width: 0; width: 100%; }
+	.pr-foot { margin: 0 -22px -26px; padding: 18px 22px 22px; }
+}
+
+/*
+ * Each line as two rows on a phone (D34): what it is across the top, then
+ * "2 × $349.38 · 8.25%" and the amount at the right. As five columns the
+ * amount ran off the edge and the description was squeezed to a word a line.
+ *
+ * Screen only, because a printed A4 page is narrower than 760px and paper
+ * keeps the table. Not the editor, whose cells are fields.
+ *
+ * The line's tint and edge are drawn by a box behind it (::before, placed in
+ * the grid like any cell) rather than by its cells, which now sit on two rows
+ * and would draw a frame in pieces. A template that rules its lines instead
+ * of boxing them restyles that box.
+ */
+@media screen and ( max-width: 760px ) {
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody { display: block; }
+
+	/*
+	 * A section's header is its name alone: the figures under it are set
+	 * out as a sentence, "3 5L tin × £62.50", and need no column heads. The
+	 * heads stay for a screen reader.
+	 */
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items .pr-section-head tr.pr-section-row { display: block; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items .pr-section-head th.pr-c-desc { display: block; border-radius: var(--doc-radius-sm); border-right: 1px solid var(--doc-line); }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items .pr-section-head th:not( .pr-c-desc ) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset( 50% );
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-line-gap,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tr.pr-line-gap > td { display: block; }
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto auto auto auto minmax( 0, 1fr ) auto;
+		align-items: baseline;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row )::before {
+		content: "";
+		grid-column: 2 / -1;
+		grid-row: 1 / 3;
+		align-self: stretch;
+		background: var(--doc-tint);
+		border: 1px solid var(--doc-line);
+		border-radius: var(--doc-radius-sm);
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td {
+		padding: 0 0 12px;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		text-align: left;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-note {
+		grid-column: 1;
+		grid-row: 1 / 3;
+		align-self: center;
+		padding: 0 8px 0 0;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-desc {
+		grid-column: 2 / -1;
+		grid-row: 1;
+		/* 16px and the box's 1px edge: the inset the totals' figures take, so the amounts end where theirs do. */
+		padding: 12px 17px 6px;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-qty,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-unit,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-rate,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-pct {
+		grid-row: 2;
+		font-size: 12.5px;
+		color: var(--doc-faint);
+		white-space: nowrap;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-qty { grid-column: 2; padding-left: 17px; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-qty::after { content: "\00a0\00d7\00a0"; }
+	/* A product's unit after its quantity, and the × after the unit. */
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-kind-product tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-qty::after { content: "\00a0"; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-unit { grid-column: 3; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-unit:empty { display: none; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-unit::after { content: "\00a0\00d7\00a0"; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-rate { grid-column: 4; }
+	/* An expense is one figure, the amount: no "1 ×" before it, and its tax rate leads the second row. */
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-kind-expense tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-qty,
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-kind-expense tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-rate { display: none; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-kind-expense tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-pct { padding-left: 17px; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-kind-expense tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-pct::before { content: none; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-pct { grid-column: 5; }
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-pct::before { content: "\00a0\00b7\00a0"; }
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row ) > td.pr-c-amount {
+		grid-column: 6;
+		grid-row: 2;
+		padding-left: 12px;
+		padding-right: 17px;
+		text-align: right;
+	}
+
+	/*
+	 * A line's discount: one row, the box carried on from the line's — its
+	 * name under the figures, what it took off under the amount. The
+	 * selectors carry a class more than the line's above, which match this
+	 * row too.
+	 */
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody tr.pr-has-discount:not( .pr-line-gap ):not( .pr-note-row ):not( .pr-section-row )::before {
+		border-bottom: 0;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-line > tr.pr-discount-row:not( .pr-line-gap ):not( .pr-note-row )::before {
+		grid-row: 1;
+		border-top: 0;
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-line > tr.pr-discount-row:not( .pr-line-gap ):not( .pr-note-row ) > td.pr-c-note { grid-row: 1; }
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-line > tr.pr-discount-row:not( .pr-line-gap ):not( .pr-note-row ) > td:empty:not( .pr-c-note ) { display: none; }
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-line > tr.pr-discount-row:not( .pr-line-gap ):not( .pr-note-row ) > td.pr-c-desc {
+		grid-column: 2 / 6;
+		/* 10px, which with the slack under a smaller line of text matches the 12px over the line's. */
+		padding: 0 17px 10px;
+		font-size: 12.5px;
+	}
+
+	.pr-sheet:not( .pr-sheet-edit ) .pr-items tbody.pr-line > tr.pr-discount-row:not( .pr-line-gap ):not( .pr-note-row ) > td.pr-c-amount {
+		grid-column: 6;
+		grid-row: 1;
+		padding: 0 17px 10px 12px;
+		font-size: 12.5px;
+		text-align: right;
+	}
+}
+
+/* --- Print ---------------------------------------------------------------
+ *
+ * The chrome and anything that asks a question come off: a printed quotation is
+ * a record of what was sent, and a paper Accept button is just confusing. The
+ * lift comes off too — a shadow prints as a grey smear.
+ */
+
+@media print {
+	/*
+	 * A real margin, so the sheet is not printed edge to edge and the browser
+	 * has somewhere to put its own header and footer without landing on the
+	 * document. The default is around 10mm and varies by browser.
+	 */
+	@page {
+		margin: 14mm;
+	}
+
+	.pr-page { background: #fff; padding: 0; font-size: 11pt; }
+	.pr-bar, .pr-confirm, .pr-close { display: none; }
+	.pr-foot-url { display: block; margin-top: 8px; }
+	.pr-foot-url span { color: var(--doc-ink); }
+
+	/*
+	 * Nothing from the section above the sheet is printed. What is printed
+	 * is the document; a status strip on top of the letterhead is the page
+	 * talking to the client, not something the paper says.
+	 */
+	.pr-desk { display: none; }
+
+	.pr-sheet {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.pr-sheet::before { display: none; }
+	.pr-foot { margin: 0; padding: 14px 0 0; background: none; border-radius: 0; }
+
+	.pr-items tr, .pr-prose, .pr-pay, .pr-foot { break-inside: avoid; }
+	.pr-items .pr-section-row { break-after: avoid; }
+	.pr-items-wrap { overflow: visible; padding-left: 0; margin-left: 0; }
+
+	/*
+	 * Filled blocks are the first thing a printer gets wrong, and the two that
+	 * matter most here are the two figures somebody checks. Both become ink on
+	 * white with a rule, so they survive a printer set to ignore backgrounds.
+	 */
+	.pr-headline { background: none; border-top: 1px solid var(--doc-ink); }
+	.pr-sum-total th, .pr-sum-total td { background: none; color: var(--doc-ink); border-top: 2px solid var(--doc-ink); }
+	.pr-sum-total th { padding-left: 0; }
+	.pr-sums table { background: none; border-color: var(--doc-rule); }
+	.pr-items tbody td { background: none; }
+
+	/*
+	 * On paper the files are a list of what was sent with it. The chip and the
+	 * arrow are for pressing, and neither survives the trip.
+	 */
+	.pr-doc-file a { background: none; border-color: var(--doc-rule); color: var(--doc-ink); }
+	.pr-doc-file-go { display: none; }
+
+	/*
+	 * Core's admin-bar.css carries no print rule of its own — checked, it has
+	 * none — so without this the bar prints as a black band across the top of
+	 * a client's quotation. Which is precisely the sequence somebody who works
+	 * here would follow: open the link to check it, then print it.
+	 */
+	#wpadminbar { display: none !important; }
+	html { margin-top: 0 !important; }
+
+	a { text-decoration: none; }
+}
+
+/*
+ * The WordPress admin bar, when somebody who works here is looking.
+ *
+ * It pushes the whole page down by its own height, so the sticky bar has to
+ * start below it rather than underneath it.
+ */
+.admin-bar .pr-bar { top: 32px; }
+
+/* And what jumps to sit under it clears the extra. */
+.admin-bar .pr-desk, .admin-bar .pr-desk > * { scroll-margin-top: 136px; }
+
+@media screen and ( max-width: 782px ) {
+	.admin-bar .pr-bar { top: 46px; }
+	.admin-bar .pr-desk, .admin-bar .pr-desk > * { scroll-margin-top: 150px; }
+}
+
+/* --- A document behind a password ---------------------------------------
+ *
+ * Deliberately plain. There is nothing to read yet, so the page is a name, a
+ * sentence and a box, centred on the same sheet the document uses so that
+ * getting the password right does not feel like arriving somewhere else.
+ */
+
+.pr-locked {
+	max-width: 420px;
+	margin-top: 12vh;
+	padding: 34px 32px 30px;
+	text-align: center;
+}
+
+.pr-locked-who {
+	margin: 0 0 18px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--doc-faint);
+}
+
+.pr-locked-title { margin: 0 0 6px; font-size: 19px; color: var(--doc-ink); }
+.pr-locked-ask { margin: 0 0 18px; color: var(--doc-muted); }
+
+.pr-locked-form { display: flex; gap: 8px; }
+
+.pr-locked-form input {
+	flex: 1 1 auto;
+	min-width: 0;
+	box-sizing: border-box;
+	height: 42px;
+	padding: 10px 12px;
+	font: inherit;
+	color: var(--doc-ink);
+	background: var(--doc-sheet);
+	border: 1px solid var(--doc-field-edge);
+	border-radius: var(--doc-radius-sm);
+}
+
+.pr-locked-form input:focus {
+	border-color: var(--doc-accent);
+	box-shadow: 0 0 0 1px var(--doc-accent);
+	outline: none;
+}
+
+.pr-locked-wrong { margin: 14px 0 0; color: var(--doc-no); }
+
+
+/* --- A face for a place --------------------------------------------------
+ *
+ * The body sets the document's face; each of these takes a face of its own
+ * when one is chosen, and the body's otherwise — the body's, not whatever
+ * it happens to sit inside, so a section heading is not dragged along by
+ * the face its section's words were given. The templates that set a face
+ * of their own for a place fall back to it the same way.
+ */
+.pr-title { font-family: var(--doc-font-heading, var(--doc-font)); }
+.pr-subject { font-family: var(--doc-font-subject, var(--doc-font)); }
+.pr-prose h2, .pr-pay h2, .pr-files-doc h2, .pr-items .pr-section-head th, .pr-party-label, .pr-facts dt, .pr-headline span,
+.pr-confirm-title { font-family: var(--doc-font-labels, var(--doc-font)); }
+.pr-party-body { font-family: var(--doc-font-address, var(--doc-font)); }
+.pr-items td.pr-c-desc { font-family: var(--doc-font-lines, var(--doc-font)); }
+.pr-c-num, .pr-sums td, .pr-headline strong, .pr-bar-total { font-family: var(--doc-font-money, var(--doc-font)); }
+.pr-prose-notes p, .pr-prose-notes li { font-family: var(--doc-font-notes, var(--doc-font)); }
+.pr-prose-terms p, .pr-prose-terms li { font-family: var(--doc-font-terms, var(--doc-font)); }
+.pr-pay p, .pr-pay li { font-family: var(--doc-font-pay, var(--doc-font)); }
+.pr-foot { font-family: var(--doc-font-foot, var(--doc-font)); }

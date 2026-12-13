@@ -1,0 +1,605 @@
+/*
+ * The document, on paper.
+ *
+ * A separate stylesheet from document.css, and it has to be. The screen's
+ * sheet is laid out with grid, flexbox and :has(); the PDF engine is a CSS 2.1
+ * renderer and understands none of the three. So the same markup is laid out
+ * again here with what that engine does understand: floats, tables and
+ * margins.
+ *
+ * Everything below is the client's page, measured and converted rather than
+ * guessed. The screen gives the document 768px of width; A4 less a 16mm margin
+ * gives it 504pt. A point is 1/72 inch and a CSS pixel is 1/96, so the whole
+ * document scales by
+ *
+ *     504pt / 768px = 0.65625pt per screen pixel
+ *
+ * and every size here is a screen value put through it: 13px body becomes
+ * 8.5pt, a 16px inset becomes 10.5pt, the 22px total becomes 14.4pt. Widths
+ * that were percentages on the screen stay percentages. That is why the
+ * numbers look arbitrary — they are not, and changing one to a rounder number
+ * moves it away from the page it is copying.
+ *
+ * Nothing is shared but the colours, which are copied from document.css on
+ * purpose rather than imported: the two files answer to different constraints,
+ * and a shared file would end up written for whichever came first. The
+ * accent-derived ones are still injected by DocumentPage::palette(), so a
+ * customer's brand colour reaches paper by the same route it reaches
+ * the screen.
+ */
+
+@page {
+	size: A4 portrait;
+	margin: 16mm;
+}
+
+:root {
+	--doc-ink: #131822;
+	--doc-body: #3f4756;
+	--doc-muted: #616a7a;
+	--doc-faint: #98a1b0;
+
+	--doc-band: #e8ecf1;
+	--doc-line: #dfe3ea;
+	--doc-rule: #c9d0da;
+
+	--doc-sheet: #fff;
+	--doc-tint: #f5f7fa;
+
+	--doc-yes: #1c6b46;
+	--doc-yes-soft: #e8f4ee;
+	--doc-no: #97303a;
+	--doc-no-soft: #fbeef0;
+	--doc-warn: #7d5a1c;
+	--doc-warn-soft: #fbf3e3;
+
+	/*
+	 * The space between one block of the document and the next — the screen's
+	 * 30px at this page's scale, and the same single number for the same
+	 * reason. This sheet had faithfully reproduced the screen's old rhythm of
+	 * five different gaps, converted one at a time: 26.25, 17, 27.6, 19.7.
+	 */
+	--doc-block: 19.7pt;
+}
+
+body {
+	margin: 0;
+	/*
+	 * DejaVu, matching the engine's default. It is the font that ships
+	 * embedded, and naming it here rather than leaving it implicit means the
+	 * fallback for anything this file styles is the same face as the fallback
+	 * for anything it does not.
+	 */
+	font-family: "DejaVu Sans", sans-serif;
+	font-size: 8.5pt;
+	line-height: 1.4;
+	color: var(--doc-body);
+}
+
+/* --- The heading --------------------------------------------------------- */
+
+.pr-sheet { padding: 0; }
+
+.pr-head { margin: 0; }
+
+/*
+ * Floated, not a table. The two sides are a heading and a letterhead, and a
+ * table would make them cells of equal standing that must share a baseline —
+ * which is what put a logo halfway down beside a two-line subject.
+ *
+ * The gap between the heading and the rule under it is these two blocks'
+ * margin rather than their parent's padding. A block whose children are all
+ * floated has no height as far as this engine is concerned, so padding on it
+ * puts the rule through the middle of the letterhead; pushing the floats
+ * themselves down moves the point the next block clears to.
+ */
+.pr-head-text { float: left; width: 58%; margin-bottom: 18.4pt; }
+.pr-logo { float: right; width: 40%; margin-bottom: 18.4pt; text-align: right; }
+
+.pr-title {
+	margin: 0;
+	font-size: 19.7pt;
+	line-height: 1.1;
+	font-weight: bold;
+	letter-spacing: -0.02em;
+	color: var(--doc-ink);
+}
+
+.pr-subject {
+	margin: 5.25pt 0 0;
+	font-size: 10.5pt;
+	color: var(--doc-muted);
+}
+
+.pr-logo img { max-width: 100%; }
+
+.pr-logo-text {
+	font-size: 13pt;
+	font-weight: bold;
+	color: var(--doc-ink);
+}
+
+/* --- Who, and the facts -------------------------------------------------- */
+
+.pr-summary {
+	clear: both;
+	margin: 0 0 var(--doc-block);
+	border-top: 0.66pt solid var(--doc-line);
+}
+
+/*
+ * The gap under the rule is on the two columns, not on the block that clears.
+ * A float inside a cleared block is placed by this engine as if the clearance
+ * were not there, so padding on .pr-summary moved the addresses down and left
+ * their FROM and TO labels behind at the old height.
+ *
+ * Padding on one and margin on the other, and the difference matters: the
+ * facts card is a filled box, so padding put the gap inside the tint. The card
+ * began at the rule with its first row a long way down inside it, and stood
+ * that much taller than it should. Only the addresses, which have nothing
+ * drawn behind them, can take the gap as padding.
+ */
+.pr-parties { padding-top: 21pt; }
+.pr-facts-card { margin-top: 21pt; }
+
+/*
+ * The gap before the table is the floats' own margin, not the summary's.
+ * .pr-items clears them, and clearance puts it at the bottom of the taller
+ * float rather than below its container's margin — so the margin the summary
+ * carries is spent, and moving the floats down is what moves the table.
+ */
+.pr-parties, .pr-facts-card { margin-bottom: 11pt; }
+
+/* 342.32px and 393.672px of 768, with the screen's 32px between them. */
+.pr-parties { float: left; width: 44.6%; }
+.pr-facts-card { float: right; width: 51.3%; }
+
+.pr-party { margin: 0 0 13.1pt; }
+
+/*
+ * The label in its own narrow column with a rule beside it, as on the screen.
+ * The rule is doing real work: it gives the address a left edge, so two
+ * addresses of different lengths read as two blocks rather than as text
+ * drifting down the page.
+ */
+.pr-party-label {
+	float: left;
+	width: 26.25pt;
+	padding-top: 2.6pt;
+	font-size: 7.2pt;
+	font-weight: bold;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+.pr-party-body {
+	margin-left: 35.4pt;
+	padding-left: 10.5pt;
+	border-left: 1.3pt solid var(--doc-rule);
+}
+
+.pr-party-body strong {
+	display: block;
+	font-size: 10.5pt;
+	color: var(--doc-ink);
+}
+
+.pr-party-body span { display: block; }
+
+/*
+ * The facts, on their own tint. No padding on the card itself: the total below
+ * sits on a darker band that has to run the full width of it, and a padded
+ * card would leave a tinted margin around the band. The padding is on the list
+ * instead, which is where the screen puts it too.
+ */
+.pr-facts-card {
+	background-color: var(--doc-tint);
+	border-radius: 4.6pt;
+}
+
+.pr-facts {
+	display: table;
+	width: 100%;
+	margin: 0;
+	padding: 9.2pt;
+	border-spacing: 0;
+}
+
+/* A row a pair: the label on the right of its cell, the value beside it. */
+.pr-facts > div { display: table-row; }
+
+.pr-facts dt {
+	display: table-cell;
+	width: 38%;
+	padding: 3.2pt 9.2pt 3.2pt 0;
+	font-size: 7.2pt;
+	font-weight: bold;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	text-align: right;
+	vertical-align: middle;
+	color: var(--doc-muted);
+}
+
+.pr-facts dd {
+	display: table-cell;
+	margin: 0;
+	padding: 3.2pt 0 3.2pt 9.2pt;
+	border-left: 0.66pt solid var(--doc-rule);
+	vertical-align: middle;
+	color: var(--doc-ink);
+}
+
+.pr-fact-note {
+	display: block;
+	margin-top: 0.7pt;
+	font-size: 7.9pt;
+	color: var(--doc-muted);
+}
+
+/*
+ * The total, restated where the facts end, on the darker of the two tints and
+ * running the full width of the card.
+ *
+ * The label floats and the figure does not. Float them both and the band has
+ * nothing in the flow to take its height from, so it draws as a stripe with
+ * the total hanging out underneath it. The label's padding is what centres it
+ * against a figure twice its size, which is align-items: center on the screen.
+ */
+.pr-headline {
+	margin: 0;
+	padding: 9.2pt 11.8pt;
+	background-color: var(--doc-band);
+	border-radius: 0 0 4.6pt 4.6pt;
+}
+
+.pr-headline span {
+	float: left;
+	padding-top: 5.25pt;
+	font-size: 7.2pt;
+	font-weight: bold;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+.pr-headline strong {
+	display: block;
+	text-align: right;
+	font-size: 14.4pt;
+	color: var(--doc-ink);
+}
+
+/* --- What was quoted ----------------------------------------------------- */
+
+/*
+ * Separate borders, as on the screen, and no border between anything: the
+ * cells carry backgrounds rather than rules, and collapsing them leaves a
+ * hairline of white down the join between two fills that ought to abut.
+ */
+/*
+ * How it stands, said the way the screen says it: a tinted strip with a
+ * coloured edge, in the state's colour. It sat here as bare text.
+ */
+.pr-state {
+	clear: both;
+	margin: 0 0 var(--doc-block);
+	padding: 7.2pt 11.8pt;
+	border-left: 2.6pt solid #98a1b0;
+	border-radius: 3.3pt;
+	background-color: #f5f7fa;
+	font-weight: bold;
+	color: #616a7a;
+	page-break-inside: avoid;
+}
+
+.pr-state-yes { background-color: var(--doc-yes-soft); border-left-color: var(--doc-yes); color: var(--doc-yes); }
+.pr-state-no { background-color: var(--doc-no-soft); border-left-color: var(--doc-no); color: var(--doc-no); }
+.pr-state-warn, .pr-state-part { background-color: var(--doc-warn-soft); border-left-color: var(--doc-warn); color: var(--doc-warn); }
+.pr-state-filed { background-color: #f4f0fa; border-left-color: #55348a; color: #55348a; }
+
+.pr-items {
+	clear: both;
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	margin: 0;
+}
+
+/*
+ * The column heads are a band, and the lines under them are cards on a lighter
+ * tint with white between. A line here is a description, a list of what it
+ * covers, several lines tall; hairlines between
+ * rows of different heights read as a grid the eye has to parse, where a
+ * filled block reads as one item.
+ */
+.pr-items .pr-section-head th {
+	padding: 5.9pt 0;
+	background-color: var(--doc-band);
+	font-size: 7.2pt;
+	font-weight: bold;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+	text-align: left;
+}
+
+.pr-items td {
+	padding: 10.5pt 0;
+	background-color: var(--doc-tint);
+	vertical-align: top;
+}
+
+/*
+ * The inset the whole document uses, which on the screen is 16px. There it
+ * happens to be the width of the column holding each line's note bubble;
+ * that column is not printed, so the inset is stated rather than inherited
+ * from something that is no longer there.
+ */
+.pr-items .pr-section-head th.pr-c-desc,
+.pr-items td.pr-c-desc {
+	padding-left: 10.5pt;
+	border-radius: 4.6pt 0 0 4.6pt;
+}
+
+/* As on the screen: the description in the body colour, the figures in ink (D52). */
+.pr-items td.pr-c-desc { color: var(--doc-body); }
+.pr-items td.pr-c-num { color: var(--doc-ink); }
+
+.pr-items .pr-section-head th.pr-c-num,
+.pr-items td.pr-c-num {
+	width: 34pt;
+	padding-left: 14.4pt;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.pr-items .pr-section-head th:last-child,
+.pr-items td:last-child {
+	padding-right: 10.5pt;
+	border-radius: 0 4.6pt 4.6pt 0;
+}
+
+.pr-items td.pr-c-num:last-child { font-weight: bold; color: var(--doc-ink); }
+
+/*
+ * A count sits under the middle of its heading, not against the far edge —
+ * nothing in this column needs decimal points to line up.
+ *
+ * The header's `th`, named as the rule above names it, which is the whole of
+ * why this was crooked: that rule says `.pr-section-head th.pr-c-num`, and
+ * it outranks a plain `th` here — so the heading stayed right-aligned while the figures
+ * under it centred. And the centring has to happen in the same box at both
+ * ends: taking the left padding off the cells and not off the heading centred
+ * the two in boxes that began 14.4pt apart, which is exactly how far out the
+ * column looked.
+ */
+.pr-items .pr-section-head th.pr-c-qty,
+.pr-items td.pr-c-qty,
+.pr-items .pr-section-head th.pr-c-unit,
+.pr-items td.pr-c-unit { text-align: center; }
+
+/* The description takes whatever the figures do not. */
+.pr-c-desc { width: 100%; }
+
+/*
+ * The gap between one card and the next. White, so the tinted blocks read as
+ * separate things — the same row that holds the lines apart on the screen,
+ * doing the same job here.
+ */
+.pr-line-gap td {
+	height: 6.6pt;
+	padding: 0;
+	background-color: transparent;
+	border-radius: 0;
+}
+
+/* Prose inside a description: lists and paragraphs, kept tight. */
+.pr-items td.pr-c-desc p { margin: 0 0 2pt; }
+.pr-items td.pr-c-desc ul,
+.pr-items td.pr-c-desc ol { margin: 3pt 0 0; padding-left: 13pt; }
+.pr-items td.pr-c-desc li { margin: 0 0 1pt; }
+
+/*
+ * A line's discount: a row of its own, the line's card carried on under it,
+ * its name under the description and what it took off under the amount, in
+ * the muted colour. The line names it with a class, the engine having no
+ * :has().
+ */
+.pr-items tr.pr-has-discount td { padding-bottom: 3pt; }
+.pr-items tr.pr-has-discount td.pr-c-desc { border-radius: 4.6pt 0 0 0; }
+.pr-items tr.pr-has-discount td:last-child { border-radius: 0 4.6pt 0 0; }
+.pr-items tr.pr-discount-row td {
+	padding-top: 0;
+	font-size: 0.92em;
+	color: var(--doc-muted);
+}
+.pr-items tr.pr-discount-row td.pr-c-desc { border-radius: 0 0 0 4.6pt; }
+.pr-items tr.pr-discount-row td:last-child {
+	border-radius: 0 0 4.6pt 0;
+	font-weight: normal;
+	color: var(--doc-muted);
+}
+
+/*
+ * A line is not split across two sheets, and a section's header is not left
+ * at the foot of one with its lines on the next. The headers do not repeat:
+ * a section's header is a tbody of its own, and only a thead can.
+ */
+.pr-items tr { page-break-inside: avoid; }
+.pr-items .pr-section-row { page-break-after: avoid; }
+
+/* Above every section but the first, the space between two. */
+.pr-items .pr-section-gap td { height: 14pt; }
+.pr-items .pr-section-head:first-child .pr-section-gap { display: none; }
+
+/* --- What it comes to ---------------------------------------------------- */
+
+/*
+ * Floated right at the width the screen gives it. A totals block that runs the
+ * width of the page puts its labels a hand's breadth from its figures.
+ */
+.pr-sums {
+	float: right;
+	width: 39.1%;
+	margin: var(--doc-block) 0;
+	background-color: var(--doc-tint);
+	border-radius: 4.6pt;
+}
+
+.pr-sums table { width: 100%; border-collapse: separate; border-spacing: 0; }
+
+/*
+ * The totals are read as one sum, so they move to the next sheet whole. Split,
+ * the Paid row ended one sheet and Balance due began the next on its own.
+ */
+.pr-sums, .pr-sums table, .pr-sums tr { page-break-inside: avoid; }
+
+.pr-sums th {
+	padding: 4pt 15.75pt 4pt 10.5pt;
+	font-weight: normal;
+	text-align: left;
+	color: var(--doc-muted);
+}
+
+.pr-sums td {
+	padding: 4pt 10.5pt 4pt 0;
+	text-align: right;
+	white-space: nowrap;
+	color: var(--doc-ink);
+}
+
+/* The total is the figure being agreed to, and stands out of the working. */
+.pr-sum-total th, .pr-sum-total td {
+	padding-top: 9.2pt;
+	padding-bottom: 9.8pt;
+	background-color: var(--doc-band);
+	border-top: 0.66pt solid var(--doc-line);
+	font-size: 11.8pt;
+	font-weight: bold;
+	color: var(--doc-ink);
+}
+
+.pr-sum-total th { border-radius: 0 0 0 4.6pt; }
+.pr-sum-total td { border-radius: 0 0 4.6pt 0; }
+
+/*
+ * Notes, terms and how to pay are the whole width, below the
+ * totals: the screen's arrangement exactly (the owner's call, 25 Nov 2026).
+ * They sat in the column beside the totals to save a short invoice its second
+ * sheet, with their heading bands held to that column — so a section that
+ * landed below the totals, or on the next sheet, kept a narrow band with
+ * nothing beside it, and the paper did not look like the page.
+ */
+.pr-prose, .pr-pay { clear: both; }
+.pr-sums { margin-left: 4%; margin-bottom: 10.5pt; }
+
+/* Attachments and the address back are the whole width, below everything. */
+.pr-files-doc { clear: both; }
+.pr-sums + .pr-files-doc { padding-top: 9.2pt; }
+
+/* --- Notes, terms, how to pay -------------------------------------------- */
+
+.pr-prose, .pr-pay, .pr-files-doc {
+	margin: 0 0 var(--doc-block);
+	page-break-inside: avoid;
+}
+
+/*
+ * The heading is a bar and the text under it is not indented to match — which
+ * looks like an oversight and is the screen's arrangement exactly. The bar is
+ * a label for the block, the way the column heads are a label for the table;
+ * the prose is the document speaking, and it starts at the margin like the
+ * rest of the document does.
+ */
+.pr-prose h2, .pr-pay h2, .pr-files-doc h2 {
+	margin: 0 0 6.6pt;
+	padding: 5.9pt 10.5pt;
+	background-color: var(--doc-band);
+	border-radius: 4.6pt;
+	font-size: 7.2pt;
+	font-weight: bold;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--doc-muted);
+}
+
+.pr-prose p, .pr-pay p { margin: 0 0 4pt; }
+.pr-prose ul, .pr-prose ol,
+.pr-pay ul, .pr-pay ol { margin: 0 0 4pt; padding-left: 16pt; }
+.pr-prose a, .pr-pay a { color: var(--doc-ink); text-decoration: none; }
+
+/* --- What came with it ---------------------------------------------------- */
+
+/*
+ * A plain list, not the screen's row of pressable cards.
+ *
+ * The engine here is CSS 2.1 — no flexbox, no grid — and a file on paper is a
+ * name and a kind, which is a line of text. The link is kept because a PDF
+ * read on a screen can follow it; on paper it is simply the name, which is
+ * what somebody checking a set of documents against a list needs anyway.
+ */
+.pr-doc-files { margin: 0; padding: 0; list-style: none; }
+.pr-doc-file { margin: 0 0 3.3pt; }
+.pr-doc-file a { color: var(--doc-ink); text-decoration: none; }
+
+.pr-doc-file-kind {
+	display: inline-block;
+	/* Level with the name beside it, not sitting on its own baseline. */
+	vertical-align: middle;
+	min-width: 26pt;
+	margin-right: 6pt;
+	padding: 1.3pt 3.9pt;
+	border: 0.7pt solid var(--doc-line);
+	border-radius: 3.3pt;
+	background-color: var(--doc-tint);
+	font-size: 6.6pt;
+	font-weight: bold;
+	letter-spacing: 0.05em;
+	text-align: center;
+	color: var(--doc-muted);
+}
+
+.pr-doc-file-name { font-weight: bold; vertical-align: middle; }
+.pr-doc-file-size { margin-left: 5.2pt; vertical-align: middle; color: var(--doc-muted); font-size: 8pt; }
+
+/* For pressing, and nothing on paper can be pressed. */
+.pr-doc-file-go { display: none; }
+
+/*
+ * Said only to a screen reader, which a PDF does not have.
+ *
+ * The screen hides these by clipping them to a pixel, which needs clip-path —
+ * a property this engine does not implement, so every one of them printed as
+ * ordinary words in the middle of a sentence. Nothing here is worth a fallback
+ * that leaves them visible: on paper they are simply not said.
+ */
+.pr-hidden, .screen-reader-text { display: none; }
+
+/* --- The way back to the live document ----------------------------------- */
+
+/*
+ * Printed as text rather than linked, because this is the copy that gets
+ * printed, and a blue word nobody can click is not an address.
+ */
+.pr-foot-link {
+	clear: both;
+	margin: 6.6pt 0 0;
+	padding-top: 9.2pt;
+	border-top: 0.66pt solid var(--doc-line);
+	font-size: 7.9pt;
+	color: var(--doc-muted);
+	page-break-inside: avoid;
+}
+
+.pr-foot-link span { color: var(--doc-ink); }
+
+/* The business's registration, under the link in the same small print. */
+.pr-foot-legal {
+	clear: both;
+	margin: 3.3pt 0 0;
+	font-size: 7.9pt;
+	color: var(--doc-muted);
+	page-break-inside: avoid;
+}
